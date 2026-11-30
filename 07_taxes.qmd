@@ -32,7 +32,7 @@ Picture the state as a partner with a fixed share $s$ — the **tax rate** — i
 The tax saving that depreciation produces: $s \cdot D_t$ per period, where $D_t$ is the depreciation of period $t$. Depreciation costs no cash in the year it is booked, but it lowers taxable profit, so the firm pays $s \cdot D_t$ less tax. Over the life of a machine, total depreciation equals the purchase price, so the shields add up to $s \cdot I_0$ — the partner's share of the investment, paid back to you in instalments.
 :::
 
-**Second, the partner pays its share of the investment late.** When the firm buys the machine, the full €200,000 leaves the bank account at $t = 0$, and the tax office contributes nothing that day. Its contribution arrives later, year by year, through the depreciation tax shields. *When* those shields arrive depends on the depreciation schedule — and, as we will see, that timing decides whether the tax paradox can occur.
+**Second, the partner pays its share of the investment late.** When the firm buys the machine, the full €200,000 leaves the bank account at $t = 0$, and under ordinary depreciation the tax office contributes nothing that day. Its contribution arrives later, year by year, through the depreciation tax shields. *When* those shields arrive depends on the depreciation schedule — and, as we will see, that timing decides whether taxes can reverse an investment decision.
 
 **Third, the partner also taxes your alternative.** Without taxes, the discount rate $i$ measures what the owners could earn elsewhere, for example by lending money on the capital market. But interest income is taxed too. If the firm lends €100,000 at 10%, it receives €10,000 of interest, hands €3,000 to the state at a 30% tax rate, and keeps €7,000. The benchmark the project has to beat is no longer 10%, but 7%. Taxes make the project look worse — and they make the *alternative* look worse as well.
 
@@ -55,7 +55,7 @@ The **interest effect** (dt. *Zinseffekt*) is the counter-intuitive one: because
 
 ::: {.flip-card}
 #### Interest Effect
-The change in NPV caused by discounting the after-tax cash flows at the after-tax rate $i_{after} = i \cdot (1-s)$ instead of $i$. Because the lower rate raises the present value of all future cash flows, the interest effect raises the NPV, and it grows with the level of the pre-tax rate, the tax rate and the length of the project.
+The change in NPV caused by discounting the after-tax cash flows at the after-tax rate $i_{after} = i \cdot (1-s)$ instead of $i$. It raises the NPV, because every future cash flow is worth more at the lower rate. For given after-tax cash flows it grows with the tax rate and the number of years, but with the pre-tax rate only up to a point.
 :::
 
 The widget below shows the interest effect in isolation. It plots the discount factors $(1+i)^{-t}$ for a pre-tax rate of 10% over ten years. Move the tax-rate slider to 30% and watch the after-tax rate drop to 7%; then notice where the gap between the two curves is widest. A euro in year 1 is barely affected, a euro in year 10 gains a lot — which is why long projects feel the interest effect most.
@@ -102,7 +102,15 @@ $$
 CF_{after,t} = CF_{before,t} - s \cdot (CF_{before,t} - D_t) = CF_{before,t} \cdot (1-s) + s \cdot D_t
 $$ {#eq-cf-after}
 
-The first term is the share of the cash flow the partner leaves you; the second is the depreciation tax shield. The initial investment $I_0$ at $t = 0$ is *not* adjusted: buying the machine is not a tax-deductible expense in the year of purchase; it enters the tax calculation only through the depreciation $D_1, \dots, D_n$.
+The first term is the share of the cash flow the partner leaves you; the second is the depreciation tax shield. The initial investment $I_0$ at $t = 0$ is normally *not* adjusted: paying for the machine is not in itself a tax-deductible expense, and the price enters the tax calculation only through the depreciation $D_1, \dots, D_n$.
+
+There is one exception. If the tax law lets the firm deduct all or part of the price at $t = 0$ itself (**immediate expensing**), this deduction $D_0$ is the depreciation of period 0. With immediate loss offset it saves $s \cdot D_0$ on the day of purchase. The price itself is not part of the taxable cash flow, so the initial cash flow becomes
+
+$$
+CF_{after,0} = -I_0 + s \cdot D_0
+$$
+
+In every case the deductions $D_0, D_1, \dots, D_n$ add up to $I_0$.
 
 **Worked example.** A machine costs €100,000, generates a pre-tax cash flow of €30,000 per year for five years and has no residual value. It is depreciated straight-line, i.e. by €100,000 / 5 = €20,000 per year. The tax rate is 30%, the pre-tax market rate 10%. On the timeline:
 
@@ -147,7 +155,7 @@ $$
 C_0^{after} = -I_0 + \sum_{t=1}^{n} CF_{after,t} \cdot (1+i_{after})^{-t}
 $$ {#eq-npv-after}
 
-The decision rule is unchanged: accept if $C_0^{after} > 0$. For the example, with level cash flows and the factors from the Formula Collection:
+With a deduction at $t = 0$, $CF_{after,0}$ takes the place of $-I_0$. The decision rule is unchanged: accept if $C_0^{after} > 0$. For the example, with level cash flows and the factors from the Formula Collection:
 
 $$
 C_0^{before} = -100{,}000 + 30{,}000 \cdot PVIFA(10\%,5) = -100{,}000 + 30{,}000 \cdot 3.7908 = 13{,}724
@@ -160,14 +168,14 @@ $$
 Taxes cost this project about €3,000 of value. To see *why*, we change one input at a time. First we replace the pre-tax by the after-tax cash flows but keep the pre-tax rate — that isolates the volume effect. Then we lower the rate — that isolates the interest effect:
 
 $$
-\text{Volume effect} = \sum_{t=1}^{n} (CF_{after,t} - CF_{before,t}) \cdot (1+i)^{-t}
+\text{Volume effect} = \sum_{t=0}^{n} (CF_{after,t} - CF_{before,t}) \cdot (1+i)^{-t}
 $$ {#eq-volume}
 
 $$
 \text{Interest effect} = \sum_{t=1}^{n} CF_{after,t} \cdot \left[(1+i_{after})^{-t} - (1+i)^{-t}\right]
 $$ {#eq-interest}
 
-By construction, the two effects add up exactly to the total change $C_0^{after} - C_0^{before}$. Since $CF_{after,t} - CF_{before,t} = -\text{Tax}_t$, the volume effect is simply minus the present value of all tax payments at the pre-tax rate.
+Here $CF_{before,0} = -I_0$, so the term for $t = 0$ is zero unless part of the price is deducted on the day of purchase. By construction, the two effects add up exactly to the total change $C_0^{after} - C_0^{before}$. Since $CF_{after,t} - CF_{before,t} = -\text{Tax}_t$, the volume effect is simply minus the present value of all tax payments at the pre-tax rate.
 
 | Effect | Calculation | Value (€) |
 |:--|:--|--:|
@@ -182,7 +190,7 @@ The volume effect dominates, so taxes reduce the NPV — the normal case. But th
 The procedure in one place:
 
 1. Compute the taxable profit $CF_{before,t} - D_t$ and the tax for every period (@eq-tax).
-2. Compute the after-tax cash flows (@eq-cf-after); leave $I_0$ unchanged.
+2. Compute the after-tax cash flows (@eq-cf-after); leave $I_0$ unchanged unless part of the price is deductible at $t = 0$ itself (then $CF_{after,0} = -I_0 + s \cdot D_0$).
 3. Compute the after-tax rate $i_{after} = i \cdot (1-s)$ (@eq-i-after).
 4. Discount the after-tax cash flows at $i_{after}$ and apply the NPV rule (@eq-npv-after).
 5. If you need to explain the result, split the change into volume and interest effect (@eq-volume, @eq-interest).
@@ -201,27 +209,29 @@ $$
 C_0^{after} = -100{,}000 + 24{,}410 \cdot 4.1002 = +86
 $$
 
-The project passes. The volume effect is −€7,165, the interest effect +€7,553: this time the interest effect wins. A situation in which the after-tax NPV exceeds the pre-tax NPV, $C_0^{after} > C_0^{before}$, is called the **tax paradox** (dt. *Steuerparadoxon*). In its sharpest form it reverses the decision: $C_0^{before} < 0 < C_0^{after}$. An equivalent way to state it: over some range, *raising* the tax rate *raises* the NPV.
+The project passes. The volume effect is −€7,165, the interest effect +€7,553: this time the interest effect wins. A situation in which the after-tax NPV exceeds the pre-tax NPV, $C_0^{after} > C_0^{before}$, is called the **tax paradox** (dt. *Steuerparadoxon*). In its *weak* form the NPV merely rises. In its *strong* form the decision also reverses, $C_0^{before} < 0 < C_0^{after}$, as it does here. Since the pre-tax NPV is the NPV at a tax rate of zero, a paradox also means that there is a range of tax rates over which *raising* the rate *raises* the NPV.
 
 ::: {.flip-card}
 #### Tax Paradox
-The situation in which the NPV after taxes is higher than the NPV before taxes, $C_0^{after} > C_0^{before}$ — in the extreme, a project rejected without taxes is accepted with taxes. Arithmetically, the interest effect outweighs the volume effect. Economically, it arises because tax depreciation runs ahead of the project's true loss of value, so the state defers part of the tax bill and effectively grants an interest-free loan.
+A higher NPV after taxes, $C_0^{after} > C_0^{before}$: the interest effect outweighs the volume effect. Turning a rejection into an acceptance, or raising a non-negative NPV, requires tax depreciation running ahead of economic depreciation. A negative NPV can also rise without that, as the state shares the shortfall.
 :::
 
-"The interest effect outweighs the volume effect" describes the arithmetic, but it does not yet explain *why*. The explanation lies in the timing of depreciation, and it takes three steps.
+"The interest effect outweighs the volume effect" describes the arithmetic, but it does not yet explain *why*. Three steps do. They separate what happens even under a perfectly fair depreciation schedule from what only the timing of depreciation can achieve.
 
 **Step 1 — the total tax bill is fixed.** Because total depreciation always equals $I_0$, the sum of all tax payments over the project's life is $s \cdot (\sum CF_{before,t} - I_0)$, whatever the depreciation schedule. In the example, $0.30 \cdot (5 \cdot 26{,}300 - 100{,}000) = 9{,}450$. The schedule only decides *when* the partner collects.
 
 **Step 2 — with a "fair" schedule, taxes cannot flip the decision.** Suppose the tax office allowed depreciation exactly equal to the machine's **economic depreciation**: the annual decline in its value, measured as the present value of its remaining cash flows discounted at the project's own IRR (so that the value at $t = 0$ equals the price paid). Then the taxable profit in each year is exactly the project's true return on the capital still tied up in it. The state takes the share $s$ of that return, so a project earning an internal rate of return (IRR) of $r$ before taxes earns $r \cdot (1-s)$ after taxes — and the benchmark falls from $i$ to $i \cdot (1-s)$ in the same proportion. Since $r > i$ exactly when $r(1-s) > i(1-s)$, the decision is the same with and without taxes. The idea that taxing economic income leaves investment decisions undistorted goes back to Samuelson (1964).
 
+The decision stays the same, but the NPV does not. For a machine that loses value year after year, as one with level cash flows does, the after-tax NPV under economic depreciation lies between zero and the pre-tax NPV: the state takes part of a good project's surplus and shares part of a bad project's shortfall. A good project is therefore worth less after taxes, while a bad one looks less bad. In the paradox example the NPV would rise from −€302 to −€225. That is already the weak form of the paradox, $C_0^{after} > C_0^{before}$, but the project is still rejected. With economic depreciation a negative NPV can rise, yet it never turns positive.
+
 ::: {.flip-card}
 #### Economic Depreciation
-The decline in an asset's value during a period, where value is the present value of the cash flows the asset will still generate. For a machine with level cash flows it is small at first and grows over time, like the repayment share of an annuity loan in Chapter 3. Only if tax depreciation equals economic depreciation do taxes leave the investment decision unchanged.
+The decline in an asset's value during a period, where value is the present value of the cash flows the asset will still generate. For a machine with level cash flows it is small at first and grows over time, like the repayment share of an annuity loan in Chapter 3. If tax depreciation equals economic depreciation, taxes never change the decision; otherwise they may.
 :::
 
 **Step 3 — straight-line depreciation runs ahead of economic depreciation.** A machine with level cash flows behaves like an annuity loan the firm has granted to itself: in the early years most of each cash flow is "interest" (return on the capital tied up), and only a small part is "repayment" (economic depreciation). In the original example, with an IRR of 15.24%, economic depreciation in year 1 is $30{,}000 - 0.15238 \cdot 100{,}000 \approx 14{,}762$, rising to about 26,033 in year 5. Straight-line depreciation charges a flat €20,000 from the start — more than the machine actually loses in the early years. The firm pays too little tax early and too much tax late. The total is the same, but the state has effectively granted an **interest-free loan** of the deferred taxes. That loan is worth something, so the after-tax IRR rises *above* $r \cdot (1-s)$: 10.92% instead of 10.67% in the original example.
 
-For a project whose pre-tax IRR is just below $i$, this bonus can lift the after-tax IRR above $i_{after}$. In the paradox example, $r = 9.88\%$ is below $i = 10\%$, so $r(1-s) = 6.92\%$ would fall short of the after-tax benchmark of 7%; thanks to the tax deferral, the actual after-tax IRR is 7.03% — just enough.
+For a project whose pre-tax IRR is just below $i$, this bonus can lift the after-tax IRR above $i_{after}$. In the paradox example, $r = 9.88\%$ is below $i = 10\%$, so $r(1-s) = 6.92\%$ would fall short of the after-tax benchmark of 7%; thanks to the tax deferral, the actual after-tax IRR is 7.03% — just enough. In euros, the NPV rises from −€302 to +€86. The first €77, up to −€225, would arise under economic depreciation as well; the remaining €311, which carry the project past zero, come from straight-line depreciation running ahead of it.
 
 How large is the zone in which the decision flips? The table shows, for a tax rate of 30% and straight-line depreciation on level cash flows, the lowest pre-tax IRR at which a project still passes after taxes.
 
@@ -233,7 +243,7 @@ How large is the zone in which the decision flips? The table shows, for a tax ra
 
 At 5% and five years the flip zone is a mere 0.05 percentage points wide; at 20% and twenty years it exceeds one percentage point. The interest-free loan from the state is worth more when interest rates are high and when the deferral lasts long — which is why the paradox is a curiosity in low-rate times and a real decision issue when rates are high. It also follows that anything which accelerates depreciation — declining-balance schedules, special write-offs, immediate expensing — enlarges the zone, while depreciation that is *slower* than economic depreciation (long statutory lives for buildings, for example) works in reverse and can make taxes reject a project that passes before taxes.
 
-Try it in the widget below, which evaluates a project of €10,000 with a cash flow of €2,000 per year for 15 years and straight-line depreciation. Start at a pre-tax rate of 2% and raise the tax rate from 0 to 60%: the NPV falls from about €15,700 to about €6,900 — the normal case. Then set the pre-tax rate to 20%: the project is underwater at a 0% tax rate (about −€650) and turns positive as you push the tax rate towards 60% (about +€270).
+Try it in the widget below, which evaluates a project of €10,000 with a cash flow of €2,000 per year for 15 years and straight-line depreciation. It shows the NPV before and after tax and, underneath, the volume effect and the interest effect in euros. Start at a pre-tax rate of 2% and raise the tax rate from 0 to 60%: the NPV falls from about €15,700 to about €6,900 — the normal case, in which the volume effect wins. Then set the pre-tax rate to 20%: the project is underwater at a 0% tax rate (about −€650). As you raise the tax rate, the interest effect wins and the NPV climbs. While it is still negative, the bar is amber (weak form); from a tax rate of 45% it is positive and the bar turns green (the decision has reversed), reaching about +€270 at 60%. Green appears whenever the after-tax NPV is both positive and higher than the pre-tax NPV.
 
 ::: {.widget}
 <iframe src="assets/ch07/paradoxon.html"
@@ -243,16 +253,16 @@ Try it in the widget below, which evaluates a project of €10,000 with a cash f
 :::
 
 ::: {.drag-exercise}
-The tax paradox occurs when the *interest effect* outweighs the *volume effect*; its economic cause is tax depreciation that runs ahead of *economic depreciation*, so that the state defers part of the tax bill like an *interest-free loan*.
+The tax paradox occurs when the *interest effect* outweighs the *volume effect*. Turning a rejected project into an accepted one requires tax depreciation that runs ahead of *economic depreciation*, so that the state defers part of the tax bill like an *interest-free loan*.
 :::
 
 ::: {.details}
 #### Deep Dive: Splitting the After-Tax NPV
-Inserting @eq-cf-after into @eq-npv-after and rearranging gives a revealing identity:
+Inserting @eq-cf-after into @eq-npv-after, including any deduction $D_0$ at $t = 0$, and rearranging gives a revealing identity:
 $$
-C_0^{after} = (1-s) \cdot C_0(i_{after}) \; - \; s \cdot \left[ I_0 - \sum_{t=1}^{n} D_t \cdot (1+i_{after})^{-t} \right]
+C_0^{after} = (1-s) \cdot C_0(i_{after}) \; - \; s \cdot \left[ I_0 - \sum_{t=0}^{n} D_t \cdot (1+i_{after})^{-t} \right]
 $$
-Here $C_0(i_{after})$ is the *pre-tax* NPV evaluated at the lower after-tax rate. The first term is the partner taking its share of a project that is now measured against a cheaper benchmark. The bracket is the penalty for receiving the partner's contribution late: the investment $I_0$ is paid today, but its tax deductions arrive over time and are worth less in present-value terms. The faster the depreciation, the smaller the penalty; under immediate expensing it vanishes, and $C_0^{after} = (1-s) \cdot C_0(i_{after})$. For the original example: $0.70 \cdot 23{,}006 - 0.30 \cdot (100{,}000 - 82{,}004) = 16{,}104 - 5{,}399 = 10{,}705$, exactly the after-tax NPV computed before.
+Here $C_0(i_{after})$ is the *pre-tax* NPV evaluated at the lower after-tax rate. The first term is the partner taking its share of a project that is now measured against a cheaper benchmark. The bracket is the penalty for receiving the partner's contribution late: the investment $I_0$ is paid today, but its tax deductions arrive over time and are worth less in present-value terms. The faster the depreciation, the smaller the penalty; under immediate expensing ($D_0 = I_0$) it vanishes, and $C_0^{after} = (1-s) \cdot C_0(i_{after})$. For the original example: $0.70 \cdot 23{,}006 - 0.30 \cdot (100{,}000 - 82{,}004) = 16{,}104 - 5{,}399 = 10{,}705$, exactly the after-tax NPV computed before.
 :::
 
 ## Practice: Taxes at Work
@@ -329,7 +339,7 @@ Albrecht Maschinenbau GmbH considers a test rig for €100,000 that generates a 
 1. Compute the pre-tax NPV.
 2. Compute the after-tax cash flows and the after-tax NPV for each schedule.
 3. Show that the total tax paid over the project's life is the same under all three schedules.
-4. Which schedule would you recommend Albrecht to choose, and what does the comparison reveal about the cause of the tax paradox?
+4. Which schedule would you recommend Albrecht to choose, and what does the comparison reveal about what it takes for the tax paradox to reverse the decision?
 
 ::: {.solution}
 **Solution:**
@@ -369,7 +379,7 @@ $$
 
 **3. Total tax.** (A) $5 \cdot 1{,}350 = 6{,}750$; (B) $-1{,}650 + 1{,}050 + 3 \cdot 2{,}450 = 6{,}750$; (C) $-30{,}000 + 5 \cdot 7{,}350 = 6{,}750$. In every case the state collects 30% of the project's total surplus of $5 \cdot 24{,}500 - 100{,}000 = 22{,}500$.
 
-**4. Recommendation and lesson.** All three after-tax NPVs exceed the pre-tax NPV of −€2,179, so the tax paradox in its weak form ($C_0^{after} > C_0^{before}$) appears under every schedule. Under straight-line and declining-balance depreciation the project is still rejected; only immediate expensing reverses the decision. If Albrecht invests at all, it should choose the fastest schedule available, because the same €6,750 tax bill is worth less the later it is paid. But a positive NPV that exists *only* because of the depreciation schedule deserves scrutiny: the test rig is a marginal project, and its value comes from the state's interest-free credit rather than from the rig itself. The comparison isolates the cause of the paradox: same project, same tax rate, same total tax — only the timing of the deductions differs, and the timing alone moves the NPV by more than €4,400.
+**4. Recommendation and lesson.** All three after-tax NPVs exceed the pre-tax NPV of −€2,179, so the tax paradox in its weak form ($C_0^{after} > C_0^{before}$) appears under every schedule. Part of that rise has nothing to do with the three schedules: the test rig falls short before taxes, and the state shares the shortfall. Even with economic depreciation (at the rig's pre-tax IRR of 7.17%) the after-tax NPV would be about −€1,605. Under straight-line and declining-balance depreciation the project is still rejected; only immediate expensing reverses the decision. If Albrecht invests at all, it should choose the fastest schedule available, because the same €6,750 tax bill is worth less the later it is paid. But a positive NPV that exists *only* because of the depreciation schedule deserves scrutiny: the test rig is a marginal project, and its value comes from the state's interest-free credit rather than from the rig itself. The comparison shows what the reversal needs: same project, same tax rate, same total tax — only the timing of the deductions differs, and the timing alone moves the NPV by more than €4,400. Running ahead of economic depreciation is necessary for a reversal, but not enough: straight-line and declining-balance depreciation run ahead too, yet only immediate expensing runs far enough ahead to carry the NPV past zero.
 :::
 :::
 
@@ -377,7 +387,7 @@ The running Vogt case (Task 4) applies the same model to a plasma cutting system
 
 ## Conclusion: The Partner Who Changes the Verdict
 
-The managing director's question has an answer. The state did not change the grinding cell: it changed the benchmark the cell has to beat, and it changed the timing of its own share. Taxes reduce the project's cash flows (volume effect), but they reduce the return on every alternative too (interest effect) — and when depreciation runs ahead of the machine's true loss of value, the partner pays its share of the investment early and collects its share of the profits late. A partner like that is lending you money for free.
+The managing director's question has an answer. The state did not change the grinding cell: it changed the benchmark the cell has to beat, and it changed the timing of its own share. Taxes reduce the project's cash flows (volume effect), but they reduce the return on every alternative too (interest effect) — and when tax depreciation runs ahead of the machine's true loss of value, the partner collects its share of the profits later than that loss of value would justify. A partner like that is lending you money for free, and without that loan the "no" before taxes could not have become a "yes".
 
 This has two practical consequences. For the analyst: never decide a marginal project on pre-tax numbers — the sign of the NPV can flip. For the manager: the choice of depreciation schedule is not bookkeeping, it is value; whenever the law offers a faster write-off, the same tax bill becomes cheaper. And for anyone who designs tax policy, the standard model carries a warning and an instrument at the same time: tax depreciation that differs from economic depreciation steers investment decisions, whether the legislator intends it or not.
 

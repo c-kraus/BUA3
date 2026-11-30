@@ -33,6 +33,7 @@ This formula collection supports you during the Investment Finance lecture in th
 | $Div$ | Fixed (perpetual) dividend |
 | $E$ | Equity value |
 | $E(\cdot)$ | Expected value |
+| $E_t$ | CO₂ emissions in period $t$ (tonnes) |
 | $F$ | Par value / Face value of a bond |
 | $FC$ | Fixed costs per period |
 | $FV$ | Future Value |
@@ -57,6 +58,7 @@ This formula collection supports you during the Investment Finance lecture in th
 | $NPV$ | Net Present Value (Kapitalwert / $C_0$) |
 | $P$ | Unit selling price (risk analysis) |
 | $p_s$ | Probability of state $s$ |
+| $p_{CO_2}$ | Internal carbon price per tonne (part paid: $p_{CO_2}^{paid}$; shadow surcharge: $p_{CO_2}^{shadow}$) |
 | $P_0$ | Asset price / Bond price at $t = 0$ |
 | $PI$ | Profitability Index |
 | $PP$, $PP_{disc}$ | Payback period (static / discounted) |
@@ -211,7 +213,7 @@ $$ T_{1 \dots n-1} = 0, \qquad T_n = C_0, \qquad Z_t = C_0 \cdot i = \text{const
 
 $$ r_{\text{eff}} = \frac{s_k}{100 - s_k} \cdot \frac{360}{t_{\text{net}} - t_{\text{discount}}} \cdot 100 $$
 
-where $s_k$ = cash discount percentage, $t_{\text{net}}$ = net payment term (days), $t_{\text{discount}}$ = early-payment term (days).
+where $s_k$ = cash discount percentage, $t_{\text{net}}$ = net payment term (days), $t_{\text{discount}}$ = early-payment term (days). This is a simple annualised rate (no compounding).
 
 {{< pagebreak >}}
 
@@ -277,7 +279,7 @@ $$ r \approx i_1 + \frac{C_0(i_1)}{C_0(i_1) - C_0(i_2)} \cdot (i_2 - i_1) $$
 | $r = i$ | Indifferent |
 | $r < i$ | **Reject** |
 
-> **Descartes' rule of signs:** the number of positive real roots in $q = 1+r$ equals the number of sign changes in the cash flow series, or is smaller by an even number. One sign change → exactly one IRR (above −100 %). More than one sign change → several or no IRRs are possible; use the NPV.
+> **Descartes' rule of signs:** the number of positive real roots in $q = 1+r$ equals the number of sign changes in the cash flow series, or is smaller by an even number. One sign change → exactly one IRR (above −100 %). More than one sign change → the number of changes is only an upper bound: there may be several IRRs, exactly one or, with an even number of changes, none; use the NPV.
 
 ## Modified IRR (MIRR, Baldwin Rate)
 
@@ -315,7 +317,7 @@ $$ \text{Tax}_t = s \cdot (CF_{before,t} - D_t) $$
 
 $$ CF_{after,t} = CF_{before,t} - \text{Tax}_t = CF_{before,t} \cdot (1 - s) + s \cdot D_t $$
 
-The term $s \cdot D_t$ is the **Depreciation Tax Shield**. $I_0$ is not adjusted; it enters the tax calculation only through $D_t$.
+The term $s \cdot D_t$ is the **Depreciation Tax Shield**. $I_0$ is normally not adjusted: it enters the tax calculation only through the depreciation $D_1, \dots, D_n$. Exception: if an amount $D_0$ is deductible already at $t = 0$ (immediate expensing: $D_0 = I_0$), the initial cash flow becomes $CF_{after,0} = -I_0 + s \cdot D_0$. In every case $\sum_{t=0}^{n} D_t = I_0$ (no residual value).
 
 ## After-Tax Discount Rate — Interest Effect
 
@@ -327,7 +329,9 @@ The interest of the alternative capital-market investment is taxed too, so the o
 
 $$ C_0^{after} = -I_0 + \sum_{t=1}^{n} CF_{after,t} \cdot (1+i_{after})^{-t} $$
 
-**Tax paradox:** $C_0^{after} > C_0^{before}$ is possible when the interest effect outweighs the volume effect — typically when tax depreciation runs ahead of economic depreciation.
+With a deduction at $t = 0$, $CF_{after,0}$ replaces $-I_0$.
+
+**Tax paradox:** $C_0^{after} > C_0^{before}$, i.e. the interest effect outweighs the volume effect. Reversing a rejection ($C_0^{before} < 0 < C_0^{after}$), or raising a non-negative NPV, requires tax depreciation running ahead of economic depreciation. A negative NPV can also rise without that, because the state shares the shortfall.
 
 ## Weighted Average Cost of Capital (WACC)
 
@@ -380,6 +384,12 @@ The break-even discount rate is the IRR $r$.
 $$ i_{RA} = i + RP $$
 
 with risk premium $RP$ for the project's risk class. Do not adjust for the same risk twice (pessimistic cash flows *and* a premium).
+
+# Carbon Price in the NPV
+
+$$ C_0 = -I_0 + \sum_{t=1}^{n} \frac{CF_t - p_{CO_2} \cdot E_t}{(1+i)^t}, \qquad p_{CO_2} = p_{CO_2}^{paid} + p_{CO_2}^{shadow} $$
+
+$CF_t$ is the cash flow *before any carbon cost*; avoided emissions enter with the opposite sign. The paid price alone gives the **cash NPV**, the full internal price the **decision NPV**. If a forecast already contains the paid price, deduct only the shadow surcharge.
 
 {{< pagebreak >}}
 

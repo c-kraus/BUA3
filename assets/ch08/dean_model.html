@@ -71,7 +71,8 @@
     <div class="card-title">Capital Rationing — Selection by Profitability Index</div>
     <div class="card-sub">
         Projects are ranked by Profitability Index (PI = PV of CFs / I₀). Drag the budget slider to see which
-        projects are selected. Compare the PI selection to a naive "highest NPV first" approach.
+        projects are selected. Compare the PI selection to a naive "highest NPV first" approach. The chart stacks the
+        selected projects first (green) and the others after them (grey).
     </div>
 
     <div class="budget-row">
@@ -251,11 +252,14 @@
         var yl=mkEl('text',{x:13,y:MT+cH/2,'text-anchor':'middle','font-size':'9.5',fill:'#666',
             'font-family':"'Inter',sans-serif",transform:'rotate(-90,13,'+(MT+cH/2)+')'});
         yl.textContent='Profitability Index (PI)'; svg.appendChild(yl);
-        svg.appendChild(mkTxt(ML+cW/2,MT+cH+30,'Cumulative Investment Volume (€ million)',{fill:'#666','font-size':'9.5'}));
+        svg.appendChild(mkTxt(ML+cW/2,MT+cH+30,'Cumulative Investment (€ million), selected first',{fill:'#666','font-size':'9.5'}));
 
-        // Project staircase bars
+        // Project staircase bars: selected projects are cumulated first (in PI order),
+        // so the whole selection lies left of the budget line; the others follow in grey
+        var isChosen = function(p){ return piResult.names.indexOf(p.name) >= 0; };
+        var chartOrder = byPI.filter(isChosen).concat(byPI.filter(function(p){ return !isChosen(p); }));
         var cumInv = 0;
-        byPI.forEach(function(p) {
+        chartOrder.forEach(function(p) {
             var isSel = piResult.names.indexOf(p.name) >= 0;
             var x0 = toX(cumInv), x1 = toX(cumInv+p.inv);
             var yPi = toY(p.pi), yBase = toY(1.0);

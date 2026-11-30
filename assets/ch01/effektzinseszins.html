@@ -51,14 +51,15 @@
             background: #fafafa;
             border: 1px solid #eee;
             border-radius: 6px;
-            height: 400px;
             width: 100%;
-            margin-bottom: 20px;
+            box-sizing: border-box;
+            margin-bottom: 14px;
         }
 
         svg {
+            display: block;
             width: 100%;
-            height: 100%;
+            height: auto;
             overflow: visible;
         }
 
@@ -75,9 +76,15 @@
         }
 
         .axis-label {
-            fill: #888;
+            fill: #666;
             font-size: 11px;
             font-weight: 500;
+        }
+
+        .start-label {
+            fill: #333;
+            font-size: 11px;
+            font-weight: 700;
         }
 
         .axis-title {
@@ -154,8 +161,7 @@
         .controls {
             display: flex;
             gap: 20px;
-            border-top: 1px solid #eee;
-            padding-top: 15px;
+            margin-bottom: 16px;
         }
 
         .control-group {
@@ -180,6 +186,47 @@
             accent-color: #ff6a00;
             cursor: pointer;
         }
+
+        /* --- Results --- */
+        .results {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .rbox {
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 9px 12px;
+        }
+
+        .rbox-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 2px;
+        }
+
+        .rbox-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .rbox.compound {
+            background: #fff3e6;
+            border-color: #ffc580;
+        }
+
+        .rbox.compound .rbox-value {
+            color: #c43d00;
+        }
+
+        @media (max-width: 520px) {
+            .controls { flex-direction: column; gap: 10px; }
+            .results { grid-template-columns: 1fr 1fr; }
+        }
     </style>
 </head>
 
@@ -192,32 +239,6 @@
             Over time, the <strong>Compound Effect</strong> (Interest on Interest) dominates, creating exponential
             growth compared to the linear growth of Simple Interest.
         </p>
-
-        <div class="viz-wrapper">
-            <svg viewBox="0 0 700 400" preserveAspectRatio="xMidYMid meet">
-                <g id="grid-layer"></g>
-
-                <path id="area-diff" class="area-difference" d="" />
-
-                <path id="path-simple" class="line-simple" d="" />
-                <path id="path-compound" class="line-compound" d="" />
-
-                <circle id="dot-simple" class="dot dot-simple" cx="0" cy="0" />
-                <circle id="dot-compound" class="dot dot-compound" cx="0" cy="0" />
-
-                <g id="labels-layer">
-                    <g id="label-simple-group">
-                        <rect x="10" y="-10" width="110" height="20" rx="4" class="label-bg" fill="#eee" />
-                        <text x="15" y="4" class="data-label" fill="#777">Simple Interest</text>
-                    </g>
-                    <g id="label-compound-group">
-                        <rect x="10" y="-10" width="130" height="20" rx="4" class="label-bg" />
-                        <text x="15" y="4" class="data-label" fill="#ff6a00">Compound Interest</text>
-                    </g>
-                    <text id="label-effect" class="effect-label">The Compound Effect</text>
-                </g>
-            </svg>
-        </div>
 
         <div class="controls">
             <div class="control-group">
@@ -235,13 +256,65 @@
                 <input type="range" id="inp-time" min="5" max="50" step="1" value="30">
             </div>
         </div>
+
+        <div class="viz-wrapper">
+            <svg viewBox="0 0 700 360" preserveAspectRatio="xMidYMid meet">
+                <g id="grid-layer"></g>
+
+                <path id="area-diff" class="area-difference" d="" />
+
+                <path id="path-simple" class="line-simple" d="" />
+                <path id="path-compound" class="line-compound" d="" />
+
+                <circle id="dot-start" class="dot" cx="0" cy="0" r="5" fill="#333" />
+                <circle id="dot-simple" class="dot dot-simple" cx="0" cy="0" r="5" />
+                <circle id="dot-compound" class="dot dot-compound" cx="0" cy="0" r="5" />
+
+                <g id="labels-layer">
+                    <text id="label-start" class="start-label">Start: €1,000</text>
+                    <g id="label-simple-group">
+                        <rect x="8" y="-18" width="132" height="36" rx="4" class="label-bg" />
+                        <text x="13" y="-4" class="data-label" fill="#666">Simple Interest</text>
+                        <text id="val-simple" x="13" y="13" class="data-label" fill="#555"></text>
+                    </g>
+                    <g id="label-compound-group">
+                        <rect x="8" y="-18" width="132" height="36" rx="4" class="label-bg" />
+                        <text x="13" y="-4" class="data-label" fill="#c43d00">Compound Interest</text>
+                        <text id="val-compound" x="13" y="13" class="data-label" fill="#c43d00"></text>
+                    </g>
+                    <text id="label-effect" class="effect-label">
+                        <tspan id="effect-line-1">The Compound</tspan>
+                        <tspan id="effect-line-2" dy="14">Effect</tspan>
+                    </text>
+                </g>
+            </svg>
+        </div>
+
+        <div class="results">
+            <div class="rbox">
+                <div class="rbox-label">Starting capital</div>
+                <div class="rbox-value">€1,000</div>
+            </div>
+            <div class="rbox">
+                <div class="rbox-label">End value, simple interest</div>
+                <div class="rbox-value" id="res-simple"></div>
+            </div>
+            <div class="rbox compound">
+                <div class="rbox-label">End value, compound interest</div>
+                <div class="rbox-value" id="res-compound"></div>
+            </div>
+            <div class="rbox">
+                <div class="rbox-label">Difference</div>
+                <div class="rbox-value" id="res-diff"></div>
+            </div>
+        </div>
     </div>
 
     <script>
         // --- Configuration ---
         const svgWidth = 700;
-        const svgHeight = 400;
-        const margin = { top: 40, right: 140, bottom: 40, left: 50 };
+        const svgHeight = 360;
+        const margin = { top: 36, right: 148, bottom: 42, left: 76 };
         const chartWidth = svgWidth - margin.left - margin.right;
         const chartHeight = svgHeight - margin.top - margin.bottom;
 
@@ -263,46 +336,78 @@
         const labelSimpleGroup = document.getElementById('label-simple-group');
         const labelCompoundGroup = document.getElementById('label-compound-group');
         const labelEffect = document.getElementById('label-effect');
+        const effectLine1 = document.getElementById('effect-line-1');
+        const effectLine2 = document.getElementById('effect-line-2');
 
         const gridLayer = document.getElementById('grid-layer');
 
+        const dotStart = document.getElementById('dot-start');
+        const labelStart = document.getElementById('label-start');
+        const valSimple = document.getElementById('val-simple');
+        const valCompound = document.getElementById('val-compound');
+        const resSimple = document.getElementById('res-simple');
+        const resCompound = document.getElementById('res-compound');
+        const resDiff = document.getElementById('res-diff');
+
+        // --- Helpers: Number Format & SVG ---
+        const fmtEur = (val) => '€' + Math.round(val).toLocaleString('en-GB');
+
+        function svgEl(tag, attrs, text) {
+            const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+            for (const key in attrs) el.setAttribute(key, attrs[key]);
+            if (text !== undefined) el.textContent = text;
+            return el;
+        }
+
+        // Round tick distance (1, 2, 2.5 or 5 times a power of ten)
+        function niceStep(max, count) {
+            const raw = max / count;
+            const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+            const norm = raw / mag;
+            const nice = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10;
+            return nice * mag;
+        }
+
         // --- Helper: Generate Axis/Grid ---
-        function drawGrid(maxX, maxY) {
+        function drawGrid(years, maxY, yStep) {
             gridLayer.innerHTML = '';
+            const baseY = svgHeight - margin.bottom;
 
-            // Y Axis (Capital)
-            const yLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
-            yLine.setAttribute("x1", margin.left);
-            yLine.setAttribute("y1", margin.top);
-            yLine.setAttribute("x2", margin.left);
-            yLine.setAttribute("y2", svgHeight - margin.bottom);
-            yLine.setAttribute("class", "axis");
-            gridLayer.appendChild(yLine);
+            // Y ticks and grid lines (Capital)
+            for (let k = 0; k * yStep <= maxY + 1e-6; k++) {
+                const val = k * yStep;
+                const y = baseY - (val / maxY) * chartHeight;
+                if (k > 0) {
+                    gridLayer.appendChild(svgEl("line", { x1: margin.left, y1: y, x2: svgWidth - margin.right, y2: y, class: "grid-line" }));
+                }
+                gridLayer.appendChild(svgEl("text", { x: margin.left - 8, y: y + 4, class: "axis-label", "text-anchor": "end" }, fmtEur(val)));
+            }
 
-            // X Axis (Time)
-            const xLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
-            xLine.setAttribute("x1", margin.left);
-            xLine.setAttribute("y1", svgHeight - margin.bottom);
-            xLine.setAttribute("x2", svgWidth - margin.right);
-            xLine.setAttribute("y2", svgHeight - margin.bottom);
-            xLine.setAttribute("class", "axis");
-            gridLayer.appendChild(xLine);
+            // X ticks (Time), always including the final year
+            const xStep = years <= 12 ? 1 : years <= 24 ? 2 : 5;
+            const ticks = [];
+            for (let t = 0; t < years; t += xStep) {
+                if (years - t >= 0.6 * xStep) ticks.push(t);
+            }
+            ticks.push(years);
+            ticks.forEach((t) => {
+                const x = margin.left + (t / years) * chartWidth;
+                gridLayer.appendChild(svgEl("line", { x1: x, y1: baseY, x2: x, y2: baseY + 5, class: "axis" }));
+                gridLayer.appendChild(svgEl("text", { x: x, y: baseY + 18, class: "axis-label", "text-anchor": "middle" }, t));
+            });
+
+            // Axes
+            gridLayer.appendChild(svgEl("line", { x1: margin.left, y1: margin.top, x2: margin.left, y2: baseY, class: "axis" }));
+            gridLayer.appendChild(svgEl("line", { x1: margin.left, y1: baseY, x2: svgWidth - margin.right, y2: baseY, class: "axis" }));
 
             // Axis Titles
-            const yTitle = document.createElementNS("http://www.w3.org/2000/svg", "text");
-            yTitle.setAttribute("x", margin.left);
-            yTitle.setAttribute("y", margin.top - 15);
-            yTitle.setAttribute("class", "axis-title");
-            yTitle.textContent = "Capital (€)";
-            gridLayer.appendChild(yTitle);
+            gridLayer.appendChild(svgEl("text", { x: 12, y: margin.top - 16, class: "axis-title" }, "Capital (€)"));
+            gridLayer.appendChild(svgEl("text", { x: svgWidth - margin.right, y: baseY + 36, class: "axis-title", "text-anchor": "end" }, "Time (years)"));
+        }
 
-            const xTitle = document.createElementNS("http://www.w3.org/2000/svg", "text");
-            xTitle.setAttribute("x", svgWidth - margin.right);
-            xTitle.setAttribute("y", svgHeight - margin.bottom + 30);
-            xTitle.setAttribute("class", "axis-title");
-            xTitle.setAttribute("text-anchor", "end");
-            xTitle.textContent = "Time (years)";
-            gridLayer.appendChild(xTitle);
+        // Let the surrounding page adapt the iframe height
+        function postHeight() {
+            window.parent.postMessage({ iframeHeight: document.body.scrollHeight }, '*');
         }
 
         // --- Core Logic ---
@@ -320,25 +425,14 @@
             const dataSimple = [];
             const dataCompound = [];
 
-            // Determine Max Y for scaling (Based on Compound at end time)
+            // Determine Max Y for scaling (based on compound value at end time)
             const maxCompoundVal = principal * Math.pow(1 + r, years);
-            // Add 10% padding on top
-            const maxY = maxCompoundVal * 1.1;
+            const yStep = niceStep(maxCompoundVal * 1.05, 5);
+            const maxY = Math.ceil(maxCompoundVal * 1.05 / yStep) * yStep;
 
-            // Coordinate Mapping Functions
+            // Coordinate Mapping Functions (Y axis starts at zero)
             const getX = (t) => margin.left + (t / years) * chartWidth;
-            const getY = (val) => (svgHeight - margin.bottom) - ((val - principal) / (maxY - principal)) * chartHeight;
-            // Note: We subtract 'principal' in getY to start the chart at 0-relative visual height, 
-            // effectively zooming in on the growth. 
-            // Or strictly: Y axis should start at Principal (1000).
-
-            // Mapping assuming Y-axis starts at Principal (1000)
-            const mapY = (val) => {
-                const range = maxY - principal;
-                if (range <= 0) return svgHeight - margin.bottom; // divide by zero safety
-                const ratio = (val - principal) / range;
-                return (svgHeight - margin.bottom) - (ratio * chartHeight);
-            };
+            const mapY = (val) => (svgHeight - margin.bottom) - (val / maxY) * chartHeight;
 
             // Generate Path Strings
             let pathStrSimple = `M ${getX(0)},${mapY(principal)}`;
@@ -352,12 +446,12 @@
                 const t = i * 0.5; // step size 0.5 years
 
                 // Math
-                const valSimple = principal * (1 + (r * t));
-                const valCompound = principal * Math.pow(1 + r, t);
+                const simpleAtT = principal * (1 + (r * t));
+                const compoundAtT = principal * Math.pow(1 + r, t);
 
                 const px = getX(t);
-                const pyS = mapY(valSimple);
-                const pyC = mapY(valCompound);
+                const pyS = mapY(simpleAtT);
+                const pyC = mapY(compoundAtT);
 
                 pointsSimple.push({ x: px, y: pyS });
                 pointsCompound.push({ x: px, y: pyC });
@@ -392,33 +486,64 @@
             dotCompound.setAttribute('cx', lastCompound.x);
             dotCompound.setAttribute('cy', lastCompound.y);
 
-            labelSimpleGroup.setAttribute('transform', `translate(${lastSimple.x}, ${lastSimple.y})`);
-            labelCompoundGroup.setAttribute('transform', `translate(${lastCompound.x}, ${lastCompound.y})`);
+            // Keep the two end labels apart and inside the chart
+            const gap = 40;
+            let yS = lastSimple.y;
+            let yC = lastCompound.y;
+            if (yS - yC < gap) {
+                const mid = (yS + yC) / 2;
+                yS = mid + gap / 2;
+                yC = mid - gap / 2;
+            }
+            yS = Math.min(yS, svgHeight - margin.bottom - 18);
+            yC = Math.max(Math.min(yC, yS - gap), 20);
+
+            labelSimpleGroup.setAttribute('transform', `translate(${lastSimple.x}, ${yS})`);
+            labelCompoundGroup.setAttribute('transform', `translate(${lastCompound.x}, ${yC})`);
+
+            // End values (labels and result boxes)
+            const endSimple = Math.round(principal * (1 + r * years));
+            const endCompound = Math.round(maxCompoundVal);
+            valSimple.textContent = fmtEur(endSimple);
+            valCompound.textContent = fmtEur(endCompound);
+            resSimple.textContent = fmtEur(endSimple);
+            resCompound.textContent = fmtEur(endCompound);
+            resDiff.textContent = fmtEur(endCompound - endSimple);
+
+            // Starting capital: below the start point if there is room, otherwise above
+            const startY = mapY(principal);
+            dotStart.setAttribute('cx', getX(0));
+            dotStart.setAttribute('cy', startY);
+            const below = startY + 20 < svgHeight - margin.bottom;
+            labelStart.setAttribute('x', getX(0) + 8);
+            labelStart.setAttribute('y', below ? startY + 16 : startY - 10);
 
             // 5. Position "Effect" Label
-            // Place it vertically between the two curves at 80% of the timeline
-            const idx = Math.floor(pointsSimple.length * 0.85);
-            const pS = pointsSimple[idx];
-            const pC = pointsCompound[idx];
+            // Inside the shaded area near the end of the timeline, without crossing either curve
+            const labelWidth = 104;
+            const xRight = getX(years) - 10;
+            const timeAt = (x) => ((x - margin.left) / chartWidth) * years;
+            const upperLimit = mapY(principal * Math.pow(1 + r, timeAt(xRight - labelWidth)));
+            const lowerLimit = mapY(principal * (1 + r * timeAt(xRight)));
+            const labelX = xRight - labelWidth / 2;
 
-            const midY = (pS.y + pC.y) / 2;
-            labelEffect.setAttribute('x', pS.x);
-            labelEffect.setAttribute('y', midY + 4); // +4 for vertical centering
+            labelEffect.setAttribute('y', lowerLimit - 19);
+            effectLine1.setAttribute('x', labelX);
+            effectLine2.setAttribute('x', labelX);
 
-            // Show/Hide label if gap is too small
-            if (Math.abs(pS.y - pC.y) < 30) {
-                labelEffect.style.opacity = "0";
-            } else {
-                labelEffect.style.opacity = "1";
-            }
+            // Show/Hide label if the area is too small for it
+            labelEffect.style.opacity = lowerLimit - upperLimit < 36 ? "0" : "1";
 
-            // Draw static grid once (or update if we wanted dynamic axis labels, but static is cleaner for this demo)
-            drawGrid();
+            drawGrid(years, maxY, yStep);
+            postHeight();
         }
 
         // --- Event Listeners ---
         inpRate.addEventListener('input', update);
         inpTime.addEventListener('input', update);
+
+        window.addEventListener('resize', postHeight);
+        window.addEventListener('load', () => { postHeight(); setTimeout(postHeight, 800); });
 
         // --- Init ---
         update();

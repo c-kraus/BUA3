@@ -96,15 +96,15 @@
 <body>
 <div class="card">
     <div class="card-title">Loan Comparison: Three Ways to Kill Debt</div>
-    <div class="card-sub">Each bar shows the annual debt service split into Interest (light) + Principal (dark). Same loan — three completely different cash-flow profiles.</div>
+    <div class="card-sub">Each bar shows the annual debt service split into Interest (light) + Principal (dark). Same loan — three completely different cash-flow profiles. All three charts use the same scale.</div>
 
     <div class="controls">
         <div class="ctrl">
-            <label>Loan Amount (C₀) <span class="val" id="c0d">€ 100,000</span></label>
+            <label>Loan Amount (C₀) <span class="val" id="c0d">€100,000</span></label>
             <input type="range" id="c0sl" min="20000" max="200000" step="10000" value="100000">
         </div>
         <div class="ctrl">
-            <label>Interest Rate (i) <span class="val" id="iid">5 %</span></label>
+            <label>Interest Rate (i) <span class="val" id="iid">5%</span></label>
             <input type="range" id="iisl" min="1" max="12" step="0.5" value="5">
         </div>
         <div class="ctrl">
@@ -125,7 +125,7 @@
             Annuity Loan (Annuitätendarlehen)
             <span class="tag">Constant total payment</span>
         </div>
-        <div class="chart-wrap"><svg class="bars" id="sv1" height="90"></svg></div>
+        <div class="chart-wrap"><svg class="bars" id="sv1" height="120"></svg></div>
     </div>
 
     <div class="chart-row row-constant">
@@ -133,7 +133,7 @@
             Constant Amortization (Ratentilgung)
             <span class="tag">Declining total payment</span>
         </div>
-        <div class="chart-wrap"><svg class="bars" id="sv2" height="90"></svg></div>
+        <div class="chart-wrap"><svg class="bars" id="sv2" height="120"></svg></div>
     </div>
 
     <div class="chart-row row-bullet">
@@ -141,24 +141,24 @@
             Bullet Loan (Endfälliges Darlehen)
             <span class="tag">Balloon payment at end</span>
         </div>
-        <div class="chart-wrap"><svg class="bars" id="sv3" height="90"></svg></div>
+        <div class="chart-wrap"><svg class="bars" id="sv3" height="120"></svg></div>
     </div>
 
     <div class="results">
         <div class="rbox ann">
             <div class="rl">Annuity — Total Interest</div>
             <div class="rs" id="annStr">n × Annuity − C₀</div>
-            <div class="ra" id="annInt">€ 15,487</div>
+            <div class="ra" id="annInt">€15,487</div>
         </div>
         <div class="rbox con">
             <div class="rl">Constant — Total Interest</div>
             <div class="rs" id="conStr">Sum of all Z_t</div>
-            <div class="ra" id="conInt">€ 15,000</div>
+            <div class="ra" id="conInt">€15,000</div>
         </div>
         <div class="rbox bul">
             <div class="rl">Bullet — Total Interest</div>
             <div class="rs" id="bulStr">n × (C₀ × i)</div>
-            <div class="ra" id="bulInt">€ 25,000</div>
+            <div class="ra" id="bulInt">€25,000</div>
         </div>
     </div>
 </div>
@@ -170,10 +170,7 @@
     var nnsl = document.getElementById('nnsl');
 
     function fmtK(v) {
-        return '€ ' + Math.round(v).toLocaleString('de-DE');
-    }
-    function fmtKd(v) {
-        return '€ ' + v.toLocaleString('de-DE', {minimumFractionDigits:0, maximumFractionDigits:0});
+        return '€' + Math.round(v).toLocaleString('en-GB');
     }
 
     function schedule(C0, i, n, type) {
@@ -205,7 +202,7 @@
     function drawBars(svgId, rows, princColor, maxVal) {
         var svg = document.getElementById(svgId);
         var W = svg.getBoundingClientRect().width || 700;
-        var H = 90;
+        var H = 120;
         svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
         svg.setAttribute('width', W);
         while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -265,14 +262,12 @@
 
             // total label (above bar)
             var totalH = hZ + hT;
-            if (totalH > 12) {
-                var kStr = (row.total >= 1000)
-                    ? Math.round(row.total/1000) + 'k'
-                    : Math.round(row.total)+'';
-                svg.appendChild(mkTxt(x, yBase - totalH - 3, kStr, {
-                    fill:'#444','font-size':'8.5','font-weight':'600'
-                }));
-            }
+            var kStr = (row.total >= 1000)
+                ? Math.round(row.total/1000) + 'k'
+                : Math.round(row.total)+'';
+            svg.appendChild(mkTxt(x, yBase - totalH - 3, kStr, {
+                fill:'#444','font-size':'8.5','font-weight':'600'
+            }));
         });
 
         window.parent.postMessage({ iframeHeight: document.body.scrollHeight }, '*');
@@ -284,7 +279,7 @@
         var n  = parseInt(nnsl.value);
 
         document.getElementById('c0d').textContent = fmtK(C0);
-        document.getElementById('iid').textContent = iisl.value + ' %';
+        document.getElementById('iid').textContent = iisl.value + '%';
         document.getElementById('nnd').textContent = n;
 
         var ann = schedule(C0, i, n, 'annuity');
@@ -303,14 +298,12 @@
         document.getElementById('conStr').textContent = 'Sum of declining Z_t';
         document.getElementById('bulStr').textContent = n + ' × (C₀ × ' + iisl.value + '%)';
 
-        // Each chart uses its own max for readability
-        var maxAnn = Math.max.apply(null, ann.map(function(r){return r.total;}));
-        var maxCon = Math.max.apply(null, con.map(function(r){return r.total;}));
-        var maxBul = Math.max.apply(null, bul.map(function(r){return r.total;}));
+        // One common scale, so bar heights are comparable across the three plans
+        var maxAll = Math.max.apply(null, ann.concat(con, bul).map(function(r){return r.total;}));
 
-        drawBars('sv1', ann, '#1565c0', maxAnn * 1.08);
-        drawBars('sv2', con, '#bf360c', maxCon * 1.08);
-        drawBars('sv3', bul, '#2e7d32', maxBul * 1.08);
+        drawBars('sv1', ann, '#1565c0', maxAll * 1.08);
+        drawBars('sv2', con, '#bf360c', maxAll * 1.08);
+        drawBars('sv3', bul, '#2e7d32', maxAll * 1.08);
     }
 
     c0sl.addEventListener('input', draw);

@@ -11,106 +11,85 @@
             --thws-grey: #333333;
             --thws-bg: #ffffff;
             --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            --success: #28a745;
-            --danger: #dc3545;
-            --neutral: #6c757d;
+            --volume: #dc3545;
+            --interest: #1565c0;
         }
 
         body {
             margin: 0;
-            padding: 20px;
+            padding: 8px;
             font-family: var(--font-stack);
             box-sizing: border-box;
             background-color: transparent;
             color: var(--thws-grey);
-            height: 100vh;
             display: flex;
-            flex-direction: column;
-            align-items: center;
+            justify-content: center;
         }
 
         .thws-card {
-            border-left: 5px solid var(--thws-orange);
             background: var(--thws-bg);
-            padding: 25px;
+            padding: 12px 18px;
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--thws-orange);
             border: 1px solid #eee;
             width: 100%;
             max-width: 650px;
             box-sizing: border-box;
         }
 
-        header {
-            margin-bottom: 20px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
-        }
-
         h3 {
-            margin: 0 0 5px 0;
+            margin: 0 0 3px 0;
             color: var(--thws-grey);
             font-weight: 700;
-            font-size: 1.25rem;
+            font-size: 1.15rem;
         }
 
         p.subtitle {
-            margin: 0;
+            margin: 0 0 8px 0;
             color: #666;
-            font-size: 0.9rem;
-            line-height: 1.4;
-        }
-
-        .canvas-container {
-            position: relative;
-            width: 100%;
-            height: 220px;
-            margin-bottom: 20px;
-            background: #fafafa;
-            border: 1px solid #eee;
-            border-radius: 4px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
+            font-size: 0.8rem;
+            line-height: 1.35;
         }
 
         .controls {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 18px;
             background: #f9f9f9;
-            padding: 15px;
+            padding: 8px 12px;
             border-radius: 6px;
+            margin-bottom: 8px;
         }
 
         .slider-group {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 4px;
         }
 
         label {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 600;
             color: #555;
             display: flex;
             justify-content: space-between;
+            gap: 8px;
+        }
+
+        label span:last-child {
+            color: var(--thws-orange);
+            font-weight: 700;
+            white-space: nowrap;
         }
 
         input[type=range] {
             -webkit-appearance: none;
             width: 100%;
+            margin: 0;
+            padding: 6px 0;
             background: transparent;
-        }
-
-        input[type=range]:focus {
-            outline: none;
+            cursor: pointer;
         }
 
         input[type=range]::-webkit-slider-thumb {
@@ -119,7 +98,6 @@
             width: 18px;
             border-radius: 50%;
             background: var(--thws-orange);
-            cursor: pointer;
             margin-top: -7px;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
         }
@@ -127,59 +105,101 @@
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%;
             height: 4px;
-            cursor: pointer;
             background: #ddd;
             border-radius: 2px;
         }
 
-        .analysis-box {
-            grid-column: 1 / -1;
-            background: #fff;
+        .canvas-container {
+            width: 100%;
+            height: 200px;
+            background: #fafafa;
             border: 1px solid #eee;
-            padding: 12px;
             border-radius: 4px;
-            font-size: 0.85rem;
-            display: flex;
-            justify-content: space-between;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .status {
+            margin: 8px 0;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-align: center;
+            background: #eef0f2;
+            color: #333;
+        }
+
+        .status.paradox {
+            background: #1e7e34;
+            color: #fff;
+        }
+
+        .status.weak {
+            background: #ffd45c;
+            color: #3d2c00;
+        }
+
+        .effects {
+            border: 1px solid #eee;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 0.82rem;
+        }
+
+        .effect-row {
+            display: grid;
+            grid-template-columns: 105px 1fr 78px;
             align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
         }
 
-        .effect-indicator {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
+        .effect-name {
+            font-weight: 600;
         }
 
-        .effect-bar {
-            height: 4px;
-            width: 100px;
-            background: #eee;
+        .effect-track {
+            height: 12px;
+            background: #f0f0f0;
             border-radius: 2px;
             overflow: hidden;
-            position: relative;
         }
 
         .effect-fill {
             height: 100%;
-            transition: width 0.3s;
+            width: 0;
         }
 
-        .paradox-badge {
-            background: var(--thws-orange);
-            color: white;
-            padding: 4px 8px;
-            border-radius: 4px;
+        .effect-value {
+            text-align: right;
             font-weight: 700;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            visibility: hidden;
-            opacity: 0;
-            transition: opacity 0.3s;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
         }
 
-        .paradox-badge.visible {
-            visibility: visible;
-            opacity: 1;
+        .effect-sum {
+            border-top: 1px solid #eee;
+            padding-top: 5px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            color: #555;
+        }
+
+        .effect-sum strong {
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .note {
+            margin: 6px 0 0 0;
+            font-size: 0.72rem;
+            color: #777;
         }
 
         /* Math variable styling */
@@ -193,58 +213,57 @@
 <body>
 
     <div class="thws-card">
-        <header>
-            <h3>The Tax Paradox</h3>
-            <p class="subtitle">Intuition says taxes reduce value. But interest on the alternative is taxed too, so the
-                discount rate falls to <span class="math">i</span>&middot;(1 &minus; <span class="math">s</span>). With high
-                interest rates, this interest effect can outweigh the volume effect and increase the Net Present Value.</p>
-        </header>
-
-        <div class="canvas-container">
-            <canvas id="paradoxCanvas"></canvas>
-        </div>
+        <h3>The Tax Paradox</h3>
+        <p class="subtitle">Project: &euro;10,000 today, &euro;2,000 a year for 15 years, straight-line depreciation. Taxes
+            cut the cash flows (volume effect) and lower the discount rate to <span
+                class="math">i</span>&middot;(1 &minus; <span class="math">s</span>) (interest effect).</p>
 
         <div class="controls">
             <div class="slider-group">
-                <label>
-                    <span>Interest Rate (Pre-Tax <span class="math">i</span>)</span>
+                <label for="interestSlider">
+                    <span>Interest rate (pre-tax <span class="math">i</span>)</span>
                     <span id="interestLabel">2%</span>
                 </label>
                 <input type="range" id="interestSlider" min="0" max="20" step="0.5" value="2">
             </div>
 
             <div class="slider-group">
-                <label>
-                    <span>Tax Rate (<span class="math">s</span>)</span>
+                <label for="taxSlider">
+                    <span>Tax rate (<span class="math">s</span>)</span>
                     <span id="taxLabel">0%</span>
                 </label>
                 <input type="range" id="taxSlider" min="0" max="60" step="5" value="0">
             </div>
+        </div>
 
-            <div class="analysis-box">
-                <div class="effect-indicator">
-                    <div style="display:flex; justify-content:space-between; width:140px;">
-                        <span style="color:#dc3545; font-weight:600;">Volume Effect</span>
-                        <small>Cashflow ↓</small>
-                    </div>
-                    <div class="effect-bar">
-                        <div id="volEffect" class="effect-fill" style="background:#dc3545; width:0%;"></div>
-                    </div>
+        <div class="canvas-container">
+            <canvas id="paradoxCanvas" role="img" aria-label="Net present value before and after tax"></canvas>
+        </div>
+
+        <div id="status" class="status" aria-live="polite"></div>
+
+        <div class="effects">
+            <div class="effect-row">
+                <span class="effect-name" style="color:var(--volume)">Volume effect</span>
+                <div class="effect-track">
+                    <div id="volBar" class="effect-fill" style="background:var(--volume)"></div>
                 </div>
-
-                <div id="paradoxBadge" class="paradox-badge">Paradox Active!</div>
-
-                <div class="effect-indicator" style="align-items: flex-end;">
-                    <div style="display:flex; justify-content:space-between; width:140px;">
-                        <small>Discount Rate ↓</small>
-                        <span style="color:#28a745; font-weight:600;">Interest Effect</span>
-                    </div>
-                    <div class="effect-bar">
-                        <div id="intEffect" class="effect-fill" style="background:#28a745; width:0%;"></div>
-                    </div>
+                <span id="volValue" class="effect-value" style="color:var(--volume)"></span>
+            </div>
+            <div class="effect-row">
+                <span class="effect-name" style="color:var(--interest)">Interest effect</span>
+                <div class="effect-track">
+                    <div id="intBar" class="effect-fill" style="background:var(--interest)"></div>
                 </div>
+                <span id="intValue" class="effect-value" style="color:var(--interest)"></span>
+            </div>
+            <div class="effect-sum">
+                <span>Both together = NPV after tax &minus; NPV before tax</span>
+                <strong id="sumValue"></strong>
             </div>
         </div>
+        <p class="note">Bar lengths share one scale. Both scales adjust when you change the interest rate. Amounts are
+            rounded to whole euros.</p>
     </div>
 
     <script>
@@ -255,203 +274,196 @@
             investment: 10000,
             cashFlow: 2000, // Low margin to make paradox visible
             years: 15,      // Long duration emphasizes interest effect
-            depreciation: 10000 / 15, // Linear
-            padding: { top: 30, bottom: 40, left: 20, right: 20 }
+            depreciation: 10000 / 15 // Linear
         };
 
-        let state = {
-            preTaxRate: 2,
-            taxRate: 0,
-            npv: 0,
-            baseNPV: 0, // The NPV if Tax was 0% (comparison baseline)
-            width: 0,
-            height: 0
+        const COLORS = {
+            before: '#cfd4da',
+            paradox: '#28a745',  // after-tax NPV positive and above pre-tax NPV
+            weak: '#f2b705',     // after-tax NPV above pre-tax NPV, not positive
+            positive: '#495866', // taxes lower the NPV, still positive (or no tax)
+            negative: '#9aa3ab'  // not positive and not raised
         };
 
         const canvas = document.getElementById('paradoxCanvas');
         const ctx = canvas.getContext('2d');
         const interestSlider = document.getElementById('interestSlider');
         const taxSlider = document.getElementById('taxSlider');
-        const interestLabel = document.getElementById('interestLabel');
-        const taxLabel = document.getElementById('taxLabel');
-        const volEffectBar = document.getElementById('volEffect');
-        const intEffectBar = document.getElementById('intEffect');
-        const paradoxBadge = document.getElementById('paradoxBadge');
+        const el = id => document.getElementById(id);
+
+        let current = null;
 
         /**
          * LOGIC
          */
-        function calculateNPV(i_percent, s_percent) {
-            const i = i_percent / 100;
-            const s = s_percent / 100;
+        function pvifa(i, n) {
+            return i === 0 ? n : (1 - Math.pow(1 + i, -n)) / i;
+        }
 
-            // Standard model: interest on the alternative investment is taxed at s,
-            // so the after-tax discount rate is i_after = i * (1 - s), independent of financing
-            const discountRate = i * (1 - s);
+        // Standard model; volume effect first (at the old rate), then interest effect
+        function evaluate(iPercent, sPercent) {
+            const i = iPercent / 100;
+            const s = sPercent / 100;
+            const iAfter = i * (1 - s);
+            const cfAfter = CONFIG.cashFlow * (1 - s) + s * CONFIG.depreciation;
+            const n = CONFIG.years;
 
-            let pvSum = 0;
+            const before = -CONFIG.investment + CONFIG.cashFlow * pvifa(i, n);
+            const after = -CONFIG.investment + cfAfter * pvifa(iAfter, n);
+            const volume = (cfAfter - CONFIG.cashFlow) * pvifa(i, n);
+            const interest = cfAfter * (pvifa(iAfter, n) - pvifa(i, n));
 
-            for (let year = 1; year <= CONFIG.years; year++) {
-                // After-tax cash flow: CF_after = CF_before * (1 - s) + s * D_t
-                const cfAT = (CONFIG.cashFlow * (1 - s)) + (CONFIG.depreciation * s);
+            return { before, after, volume, interest };
+        }
 
-                // Discounting
-                if (discountRate === 0) {
-                    pvSum += cfAT;
-                } else {
-                    pvSum += cfAT / Math.pow(1 + discountRate, year);
-                }
+        function classify(r, sPercent) {
+            const raised = sPercent > 0 && r.after - r.before > 0.5;
+            const positive = r.after > 0.5;
+
+            if (sPercent === 0) {
+                return {
+                    kind: 'none', color: positive ? COLORS.positive : COLORS.negative,
+                    text: 'No tax: NPV after tax equals NPV before tax → ' + (positive ? 'accept' : 'reject')
+                };
             }
+            if (raised && positive) {
+                return {
+                    kind: 'paradox', color: COLORS.paradox,
+                    text: r.before < 0
+                        ? 'Tax paradox, strong form: “reject” before tax turns into “accept”'
+                        : 'Tax paradox: the tax raises an NPV that was already positive'
+                };
+            }
+            if (raised) {
+                return {
+                    kind: 'weak', color: COLORS.weak,
+                    text: 'Weak form only: NPV higher after tax, but still not positive → reject'
+                };
+            }
+            return {
+                kind: 'normal', color: positive ? COLORS.positive : COLORS.negative,
+                text: 'No paradox: the NPV is not higher after tax → ' + (positive ? 'accept' : 'reject')
+            };
+        }
 
-            return pvSum - CONFIG.investment;
+        // Axis ranges over all tax rates of the slider, so that bars stay comparable while s moves
+        function ranges(iPercent) {
+            let lo = 0, hi = 0, effect = 0;
+            const step = parseFloat(taxSlider.step);
+            for (let s = parseFloat(taxSlider.min); s <= parseFloat(taxSlider.max); s += step) {
+                const r = evaluate(iPercent, s);
+                lo = Math.min(lo, r.before, r.after);
+                hi = Math.max(hi, r.before, r.after);
+                effect = Math.max(effect, Math.abs(r.volume), Math.abs(r.interest));
+            }
+            return { lo, hi, effect };
+        }
+
+        function euro(value, withPlus) {
+            const v = Math.round(value);
+            const sign = v < 0 ? '−' : (withPlus && v > 0 ? '+' : '');
+            return sign + '€' + Math.abs(v).toLocaleString('en-US');
         }
 
         /**
          * VISUALIZATION
          */
-        function resize() {
-            const dpr = window.devicePixelRatio || 1;
-            const rect = canvas.parentElement.getBoundingClientRect();
-            canvas.width = rect.width * dpr;
-            canvas.height = rect.height * dpr;
-            state.width = rect.width;
-            state.height = rect.height;
-            ctx.scale(dpr, dpr);
-            draw();
-        }
-
         function draw() {
-            ctx.clearRect(0, 0, state.width, state.height);
+            if (!current) return;
+            const { result, state, range } = current;
+            const width = canvas.parentElement.clientWidth;
+            const height = canvas.parentElement.clientHeight;
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, width, height);
 
-            const centerX = state.width / 2;
-            const centerY = state.height / 2;
+            const top = 24;      // room for a value label above a positive bar
+            const bottom = 42;   // room for a value label below a negative bar and the bar name
+            const plot = height - top - bottom;
+            const span = (range.hi - range.lo) || 1;
+            const toY = v => top + (range.hi - v) / span * plot;
+            const zeroY = toY(0);
+            const barWidth = Math.min(90, width * 0.22);
 
-            // Define Scaling
-            // We need a range that handles both negative (loss) and positive (profit)
-            const maxRange = 12000; // Arbitrary visual cap
-            const scaleFactor = (state.height - CONFIG.padding.top - CONFIG.padding.bottom) / (maxRange * 2);
+            const bars = [
+                { name: 'NPV before tax', value: result.before, color: COLORS.before, x: width * 0.34 },
+                { name: 'NPV after tax', value: result.after, color: state.color, x: width * 0.70 }
+            ];
 
-            // Zero Line
-            ctx.strokeStyle = "#ccc";
+            bars.forEach(bar => {
+                const y = toY(bar.value);
+                let h = Math.abs(zeroY - y);
+                if (Math.abs(bar.value) > 0.5) h = Math.max(h, 4); // keep small values visible
+                const yTop = bar.value >= 0 ? zeroY - h : zeroY;
+
+                ctx.fillStyle = bar.color;
+                ctx.fillRect(bar.x - barWidth / 2, yTop, barWidth, h);
+
+                ctx.fillStyle = '#222';
+                ctx.font = 'bold 15px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'alphabetic';
+                const labelY = bar.value >= 0 ? yTop - 6 : yTop + h + 15;
+                ctx.fillText(euro(bar.value), bar.x, labelY);
+
+                ctx.fillStyle = '#555';
+                ctx.font = '12px Inter, sans-serif';
+                ctx.fillText(bar.name, bar.x, height - 6);
+            });
+
+            // Zero line on top of the bars
+            ctx.strokeStyle = '#888';
             ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(CONFIG.padding.left, centerY);
-            ctx.lineTo(state.width - CONFIG.padding.right, centerY);
+            ctx.moveTo(10, Math.round(zeroY) + 0.5);
+            ctx.lineTo(width - 10, Math.round(zeroY) + 0.5);
             ctx.stroke();
 
-            ctx.fillStyle = "#999";
-            ctx.font = "12px Inter";
-            ctx.fillText("NPV = 0", CONFIG.padding.left, centerY - 5);
+            ctx.fillStyle = '#777';
+            ctx.font = '11px Inter, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('NPV = 0', 10, zeroY - 4);
+        }
 
-            // Draw Bar
-            const barHeight = state.npv * scaleFactor;
-            const barWidth = 80;
-
-            // Color logic
-            let barColor = CONFIG.colors?.orange || '#ff6a00';
-            if (state.npv < 0) barColor = '#6c757d'; // Grey if negative
-
-            // If Paradox is active (NPV with tax > NPV without tax), make it glow or distinct
-            const isParadox = state.npv > state.baseNPV;
-            if (isParadox && state.taxRate > 0) {
-                barColor = '#28a745'; // Green for success/paradox
-                // Add Glow
-                ctx.shadowColor = "rgba(40, 167, 69, 0.5)";
-                ctx.shadowBlur = 20;
-            } else {
-                ctx.shadowBlur = 0;
-            }
-
-            // Draw the main bar
-            ctx.fillStyle = barColor;
-            // NOTE: In canvas, Y grows downwards. 
-            // If NPV positive (barHeight > 0), we draw UP from centerY (y = centerY - barHeight)
-            // If NPV negative, we draw DOWN from centerY
-
-            // Correct geometric calculation:
-            const yPos = state.npv >= 0 ? centerY - Math.abs(barHeight) : centerY;
-
-            ctx.fillRect(centerX - barWidth / 2, yPos, barWidth, Math.abs(barHeight));
-
-            // Draw Comparison Line (Phantom bar for 0% Tax scenario)
-            if (state.taxRate > 0) {
-                const baseHeight = state.baseNPV * scaleFactor;
-                const baseY = state.baseNPV >= 0 ? centerY - Math.abs(baseHeight) : centerY;
-
-                ctx.strokeStyle = "rgba(0,0,0,0.2)";
-                ctx.lineWidth = 2;
-                ctx.setLineDash([5, 5]);
-                ctx.strokeRect(centerX - barWidth / 2 - 10, baseY, barWidth + 20, Math.abs(baseHeight));
-                ctx.setLineDash([]);
-
-                // Label the phantom
-                ctx.fillStyle = "#999";
-                ctx.textAlign = "right";
-                ctx.fillText("at 0% Tax", centerX - barWidth / 2 - 15, centerY + (state.baseNPV > 0 ? -10 : 10));
-            }
-
-            // Value Label
-            ctx.fillStyle = "#333";
-            ctx.font = "bold 20px Inter";
-            ctx.textAlign = "center";
-            ctx.shadowBlur = 0; // Reset shadow for text
-
-            const labelY = state.npv >= 0 ? yPos - 15 : yPos + Math.abs(barHeight) + 25;
-            const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-            ctx.fillText(formatter.format(state.npv), centerX, labelY);
+        function postHeight() {
+            window.parent.postMessage({ iframeHeight: document.body.scrollHeight }, '*');
         }
 
         function update() {
-            // Read Sliders
-            state.preTaxRate = parseFloat(interestSlider.value);
-            state.taxRate = parseFloat(taxSlider.value);
+            const i = parseFloat(interestSlider.value);
+            const s = parseFloat(taxSlider.value);
 
-            // Update Labels
-            interestLabel.textContent = state.preTaxRate + "%";
-            taxLabel.textContent = state.taxRate + "%";
+            el('interestLabel').textContent = i + '%';
+            el('taxLabel').textContent = s + '%';
 
-            // Calculate
-            state.npv = calculateNPV(state.preTaxRate, state.taxRate);
-            state.baseNPV = calculateNPV(state.preTaxRate, 0); // What would NPV be if Tax was 0?
+            const result = evaluate(i, s);
+            const state = classify(result, s);
+            const range = ranges(i);
+            current = { result, state, range };
 
-            // Effects Visualization (Progress Bars)
-            // Volume Effect: purely linear with tax rate
-            const volPercent = (state.taxRate / 60) * 100;
-            volEffectBar.style.width = volPercent + "%";
+            el('volBar').style.width = (Math.abs(result.volume) / range.effect * 100) + '%';
+            el('intBar').style.width = (Math.abs(result.interest) / range.effect * 100) + '%';
+            el('volValue').textContent = euro(result.volume, true);
+            el('intValue').textContent = euro(result.interest, true);
+            el('sumValue').textContent = euro(result.after - result.before, true);
 
-            // Interest Effect: Only significant if Interest Rate is high
-            // We visualize the reduction in discount rate
-            const discountReduction = state.preTaxRate * (state.taxRate / 100);
-            // Normalize for visual (max reduction approx 12% points)
-            const intPercent = Math.min(100, (discountReduction / 5) * 100);
-            intEffectBar.style.width = intPercent + "%";
-
-            // Paradox Check
-            // Usually taxes lower NPV. If NPV(tax) > NPV(0), or if NPV is rising while tax rises
-            // Here we strictly compare to the 0-tax baseline for clarity
-            const delta = state.npv - state.baseNPV;
-
-            if (delta > 50 && state.taxRate > 0) { // Tolerance of 50
-                paradoxBadge.classList.add('visible');
-                paradoxBadge.textContent = "Paradox: Value Increased!";
-                paradoxBadge.style.background = "#28a745";
-            } else if (state.taxRate > 0 && delta < -50) {
-                paradoxBadge.classList.remove('visible'); // Hide if normal behavior
-            } else {
-                paradoxBadge.classList.remove('visible');
-            }
+            const status = el('status');
+            status.className = 'status ' + state.kind;
+            status.textContent = state.text;
 
             draw();
+            postHeight();
         }
 
         // Init
-        window.addEventListener('resize', resize);
+        window.addEventListener('resize', () => { draw(); postHeight(); });
+        window.addEventListener('load', postHeight);
         interestSlider.addEventListener('input', update);
         taxSlider.addEventListener('input', update);
 
-        resize();
         update();
-
     </script>
 </body>
 

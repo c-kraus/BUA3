@@ -419,4 +419,4 @@ An analyst presents an IRR of 30% for a project whose cash flows are reinvested 
 - **The MIRR lies between 8% and 30%, because the released cash earns only 8% after it leaves the project.**
 :::
 
-Even the NPV, however, has a blind spot when two machines do not live equally long. Chapter 6 converts the NPV into an equal annual amount with the Capital Recovery Factor, the tool that makes a three-year machine and a six-year machine comparable.
+Even the NPV, however, needs one more piece of information when two machines do not live equally long: what follows the shorter one. If the answer is an identical successor, a three-year machine and a six-year machine become comparable once each NPV is converted into an equal annual amount with the Capital Recovery Factor, which is the subject of Chapter 6.

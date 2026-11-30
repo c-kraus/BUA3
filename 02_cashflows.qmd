@@ -294,9 +294,9 @@ Ingrid Weber, a retired engineer, wants to set up a foundation that awards an an
 **Tasks:**
 
 1. How much capital must the foundation hold today if the scholarship stays at €12,000 forever?
-2. Ingrid wants the scholarship to keep its purchasing power and to grow with an expected inflation rate of **2% p.a.** How much capital is needed now?
+2. Ingrid wants the scholarship to keep its purchasing power: the first award of €12,000 is paid at $t = 1$, and each later award grows with an expected inflation rate of **2% p.a.** How much capital is needed now?
 3. A board member suggests limiting the constant scholarship to **25 years**. How much capital would that require, and what share of the perpetuity value from Task 1 is this?
-4. Ingrid cannot pay the amount from Task 2 at once. She plans to build it up with **ten equal contributions** at the end of each of the next ten years, invested at 4%, so that the fund holds the required €600,000 at $t = 10$ (the scholarships would then start at $t = 11$). How large must each contribution be?
+4. Ingrid cannot pay the amount from Task 2 at once. She plans to build up the fund with **ten equal contributions** at the end of each of the next ten years, invested at 4%. The scholarships then start at $t = 11$. The first award should buy as much as the €12,000 planned for $t = 1$ in Task 2, and later awards again grow by 2% p.a. How much must the fund hold at $t = 10$, and how large must each contribution be?
 
 ::: {.solution}
 **Solution:**
@@ -315,15 +315,19 @@ Protecting the scholarship against 2% inflation **doubles** the required capital
 
 **3. Finite annuity of 25 years** (@eq-pvifa):
 
-$$PV = 12{,}000 \cdot PVIFA(4\%,\,25) = 12{,}000 \cdot 15.6221 = 187{,}464.96$$
+$$PV = 12{,}000 \cdot PVIFA(4\%,\,25) = 12{,}000 \cdot 15.622080 = 187{,}464.96$$
 
 (With the table value 15.6221: €187,465.20.) This is $187{,}464.96 / 300{,}000 = 62.5\%$ of the perpetuity value. The first 25 payments account for almost two thirds of the value of an endless stream; all payments from year 26 to infinity together contribute only the remaining 37.5%.
 
-**4. Saving plan** — a future value of an ordinary annuity (@eq-fv-annuity) set equal to the target:
+**4. Indexed target and saving plan.** Between $t = 1$ and $t = 11$ lie ten years of inflation, so the first award must be $12{,}000 \cdot 1.02^{10} = 14{,}627.93$. The fund needed at $t = 10$, one period before this payment, follows from @eq-growing-perpetuity and exceeds the amount from Task 2 by the same factor:
 
-$$600{,}000 = C \cdot \frac{1.04^{10} - 1}{0.04} = C \cdot 12.006107 \quad \Longrightarrow \quad C = \frac{600{,}000}{12.006107} = 49{,}974.57$$
+$$FV_{10} = \frac{12{,}000 \cdot 1.02^{10}}{0.04 - 0.02} = 600{,}000 \cdot 1.02^{10} = 731{,}396.65$$
 
-Alternative route: discount the target to today, $600{,}000 \cdot 1.04^{-10} = 405{,}338.50$, and convert it into ten payments with the CRF: $405{,}338.50 \cdot CRF(4\%,\,10) = 405{,}338.50 \cdot 0.123291 = 49{,}974.57$. Both routes agree. Ingrid must contribute **€49,974.57 per year**, €499,745.67 in total; interest supplies the remaining €100,254.33.
+A fund of only €600,000 at $t = 10$ could start with just €12,000 at $t = 11$, an amount that by then has lost ten years of purchasing power. The contributions form an ordinary annuity whose future value (@eq-fv-annuity) must equal the target:
+
+$$731{,}396.65 = C \cdot \frac{1.04^{10} - 1}{0.04} = C \cdot 12.006107 \quad \Longrightarrow \quad C = \frac{731{,}396.65}{12.006107} = 60{,}918.72$$
+
+Alternative route: discount the target to today, $731{,}396.65 \cdot 1.04^{-10} = 494{,}105.37$, and convert it into ten payments with the CRF: $494{,}105.37 \cdot CRF(4\%,\,10) = 494{,}105.37 \cdot 0.12329094 = 60{,}918.72$. Both routes agree. Ingrid must contribute **€60,918.72 per year**, €609,187.20 in total; interest supplies the remaining €122,209.45.
 :::
 :::
 

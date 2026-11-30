@@ -19,7 +19,7 @@ format: tutorial-typst
 
 ## Exercise 1: Payback Versus Value
 
-Bäckerei Krume GmbH needs a new oven and has two offers, each costing **€80,000** at $t = 0$. The owner's rule, inherited from his grandfather together with the sourdough culture, is: "Every machine must pay for itself within three years." The cost of capital is **8% p.a.**; all cash flows arrive at the end of each year.
+Bäckerei Krume GmbH needs a new oven and has two offers, each costing **€80,000** at $t = 0$. The owner's rule, inherited from his grandfather together with the sourdough culture, is: "Every machine must pay for itself within three years." The cost of capital is **8% p.a.** For the NPV, all cash flows arrive at the end of each year.
 
 | Year | $t = 0$ | $t = 1$ | $t = 2$ | $t = 3$ | $t = 4$ | $t = 5$ |
 |:--|--:|--:|--:|--:|--:|--:|
@@ -28,7 +28,7 @@ Bäckerei Krume GmbH needs a new oven and has two offers, each costing **€80,0
 
 #### Task 1: Static payback period
 
-Calculate the static payback period of both ovens (assume cash flows arrive evenly within a year). Which oven passes the three-year rule?
+Calculate the static payback period of both ovens. Only to interpolate the payback period, assume that each year's cash flow arrives evenly during the year. Which oven passes the three-year rule?
 
 ::: {.content-visible when-meta="show_solutions"}
 **Solution:**
@@ -71,7 +71,7 @@ The NPV rule **rejects X** (it earns less than 8%) and **accepts Y**, the opposi
 
 #### Task 3: Discounted payback
 
-Calculate the discounted payback period of Oven Y at 8%. What does the discounted payback of Oven X tell you?
+Calculate the discounted payback period of Oven Y at 8%, interpolating the present values in the same way as in Task 1. What does the discounted payback of Oven X tell you?
 
 ::: {.content-visible when-meta="show_solutions"}
 **Solution:**

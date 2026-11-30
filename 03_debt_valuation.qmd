@@ -151,11 +151,11 @@ The last row of the comparison below is the one Tobias's bookkeeper forgot. The 
 | Total interest (€) | 15,487.41 | 15,000 | 25,000 |
 | Present value of all payments at 5% (€) | 100,000 | 100,000 | 100,000 |
 
-The comparison widget draws the three schedules side by side for any amount, rate and term. Raise the interest rate and watch the gap in total interest widen; then lengthen the term and see the bullet loan's final payment tower over everything else.
+The comparison widget draws the three schedules side by side for any amount, rate and term. All three diagrams share one scale. Raise the interest rate and watch the gap in total interest widen; then lengthen the term and see the annual payments of the other two plans shrink, while the bullet loan's final payment stays the same and its total interest grows.
 
 ::: {.widget}
 <iframe src="assets/ch03/loan_comparison.html"
-        width="100%" height="560px" frameborder="0"
+        width="100%" height="770px" frameborder="0"
         title="Loan comparison: debt service of annuity, constant-amortization and bullet loans">
 </iframe>
 :::

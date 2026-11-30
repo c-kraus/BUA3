@@ -17,12 +17,11 @@
 
         body {
             margin: 0;
-            padding: 20px;
+            padding: 8px;
             font-family: var(--font-stack);
             box-sizing: border-box;
             background-color: transparent;
             color: var(--thws-grey);
-            height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -31,7 +30,7 @@
         .thws-card {
             border-left: 5px solid var(--thws-orange);
             background: var(--thws-bg);
-            padding: 25px;
+            padding: 12px 18px;
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             border: 1px solid #eee;
@@ -41,41 +40,41 @@
         }
 
         header {
-            margin-bottom: 20px;
+            margin-bottom: 8px;
             border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
+            padding-bottom: 6px;
         }
 
         h3 {
             margin: 0 0 5px 0;
             color: var(--thws-grey);
             font-weight: 700;
-            font-size: 1.25rem;
+            font-size: 1.15rem;
         }
 
         p.subtitle {
             margin: 0;
             color: #666;
-            font-size: 0.9rem;
-            line-height: 1.4;
+            font-size: 0.8rem;
+            line-height: 1.35;
         }
 
         .math-display {
             background: var(--highlight);
-            padding: 10px;
+            padding: 6px;
             border-radius: 4px;
             text-align: center;
             font-family: var(--font-math);
-            font-size: 1.1rem;
-            margin-bottom: 20px;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
             color: #0056b3;
         }
 
         .canvas-container {
             position: relative;
             width: 100%;
-            height: 280px;
-            margin-bottom: 20px;
+            height: 240px;
+            margin-bottom: 8px;
             background: #fafafa;
             border: 1px solid #eee;
             border-radius: 4px;
@@ -89,9 +88,9 @@
 
         .controls {
             display: grid;
-            gap: 20px;
+            gap: 8px;
             background: #f9f9f9;
-            padding: 15px;
+            padding: 10px 14px;
             border-radius: 6px;
         }
 
@@ -155,7 +154,7 @@
             display: flex;
             gap: 15px;
             justify-content: center;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
             font-size: 0.8rem;
         }
 
@@ -419,6 +418,10 @@
             draw();
         }
 
+        function postHeight() {
+            window.parent.postMessage({ iframeHeight: document.body.scrollHeight }, '*');
+        }
+
         function resize() {
             const dpr = window.devicePixelRatio || 1;
             const rect = canvas.parentElement.getBoundingClientRect();
@@ -431,10 +434,12 @@
         }
 
         // Init
-        window.addEventListener('resize', resize);
+        window.addEventListener('resize', () => { resize(); postHeight(); });
+        window.addEventListener('load', postHeight);
         slider.addEventListener('input', update);
         resize();
         update();
+        postHeight();
 
     </script>
 </body>

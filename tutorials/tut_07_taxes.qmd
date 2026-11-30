@@ -46,7 +46,7 @@ Tax: $\text{Tax}_t = s \cdot (CF_{before,t} - D_t)$; after-tax cash flow: $CF_{a
 
 Check for $t = 1$ with the shortcut formula: $30{,}000 \cdot 0.70 + 0.30 \cdot 20{,}000 = 21{,}000 + 6{,}000 = 27{,}000$.
 
-**Grading Notes:** The investment at $t = 0$ stays at −60,000 — it is not tax-deductible at purchase; it enters only through depreciation.
+**Grading Notes:** Under straight-line depreciation the investment at $t = 0$ stays at −60,000: nothing is deducted at purchase; the price enters the tax calculation only through depreciation.
 :::
 
 #### Task 2: NPV before and after taxes
@@ -152,7 +152,7 @@ $$
 
 $\text{VE} + \text{IE} = 1{,}610$, which matches $1{,}327 - (-282) = 1{,}609$ up to rounding. The interest effect outweighs the volume effect.
 
-**b)** $6 \cdot 4{,}800 = 28{,}800$, i.e. 30% of the project's total surplus $6 \cdot 36{,}000 - 120{,}000 = 96{,}000$. The state does not collect less because of the paradox; straight-line depreciation only shifts the tax payments later than the asset's economic loss of value would justify, and at a high interest rate that deferral is worth a lot.
+**b)** $6 \cdot 4{,}800 = 28{,}800$, i.e. 30% of the project's total surplus $6 \cdot 36{,}000 - 120{,}000 = 96{,}000$. The state does not collect less because of the paradox; straight-line depreciation only shifts the tax payments later than the asset's economic loss of value would justify, and at a high interest rate that deferral is worth a lot. A small part of the rise in NPV would also occur with economic depreciation, because the state shares the pre-tax shortfall: the NPV would then be about −€224. The step from there to a positive NPV, and with it the reversal, comes from the deferral.
 
 **Grading Notes:** Accept VE + IE between 1,608 and 1,610 (rounding).
 :::
@@ -201,17 +201,17 @@ g) All statements are false.
 **Solution:** Correct are **c)**, **d)** and **e)**.
 
 - **a) Incorrect.** The rate falls because the interest on the *alternative* investment is taxed; the standard model is financing-neutral.
-- **b) Incorrect.** The investment is not deductible at purchase; it enters the tax calculation only through the depreciation of later periods.
+- **b) Incorrect.** Under straight-line depreciation nothing is deducted at purchase; the investment enters the tax calculation only through the depreciation of later periods.
 - **c) Correct.** Each euro of depreciation lowers taxable profit by one euro and the tax by $s$ euros.
 - **d) Correct.** Total depreciation always equals $I_0$, so total taxable profit is $\sum CF_t - I_0$ under every schedule; only the timing differs.
 - **e) Correct.** $CF_{after,t} - CF_{before,t} = -\text{Tax}_t$, discounted at $i$.
-- **f) Incorrect.** With economic depreciation, the after-tax IRR is exactly $r \cdot (1-s)$ and the decision cannot flip; the paradox needs depreciation that runs ahead of economic depreciation.
+- **f) Incorrect.** With economic depreciation, the after-tax IRR is exactly $r \cdot (1-s)$ and the decision cannot flip. A negative NPV can still become less negative, because the state shares the shortfall; turning a rejection into an acceptance needs depreciation that runs ahead of economic depreciation.
 - **g) Incorrect.**
 :::
 
 #### Task 2: Transfer — the finance minister's two proposals
 
-A finance ministry discusses two reforms: (1) allowing firms a declining-balance write-off of 30% instead of straight-line depreciation; (2) forcing firms to depreciate machines over twice their useful life. Explain, without calculation, how each reform affects the after-tax NPV of a marginal project like Kranich's pallet store, and which of the two could turn a "yes" before taxes into a "no" after taxes.
+A finance ministry discusses two reforms: (1) allowing firms a declining-balance write-off of 30% instead of straight-line depreciation; (2) forcing firms to depreciate machines over twice their useful life, with any remaining book value written off when the machine is scrapped. Explain, without calculation, how each reform affects the after-tax NPV of a marginal project like Kranich's pallet store, and which of the two could turn a "yes" before taxes into a "no" after taxes.
 
 ::: {.content-visible when-meta="show_solutions"}
 **Solution:**

@@ -74,7 +74,7 @@ A forecast that is only **5.6%** too optimistic is enough to wipe out the entire
 
 ## Exercise 2: Pricing the Exhaust
 
-Main-Spedition GmbH considers replacing five diesel trucks with electric trucks. The table shows the **incremental** cash flows (electric minus diesel). For simplicity, the operating-cost savings are calculated at energy prices excluding any CO₂ cost.
+Main-Spedition GmbH considers replacing five diesel trucks with electric trucks. The table shows the **incremental** cash flows (electric minus diesel). For simplicity, the operating-cost savings are calculated at energy prices excluding any CO₂ cost. On its diesel, however, Main-Spedition pays the national fuel CO₂ price of €55 per tonne (assumed constant over the eight years); treat the avoided emissions as diesel emissions subject to this price and neglect any carbon cost in the electricity price.
 
 | $t$ | 0 | 1 | 2 | … | 8 |
 |---|---:|---:|---:|:---:|---:|
@@ -92,33 +92,39 @@ Calculate the NPV of switching to electric trucks without any value for the avoi
 
 $$C_0 = -450{,}000 + 62{,}000 \cdot 5.9713 = -450{,}000 + 370{,}220.60 = -79{,}779.40$$
 
-Without a carbon price the switch destroys about **€79,779** of value.
+Ignoring CO₂ altogether, the switch destroys about **€79,779** of value.
 :::
 
 #### Task 2: NPV with an internal carbon price
 
-The board introduces an internal carbon price of €80 per tonne of CO₂. Recalculate the NPV.
+The board introduces an internal carbon price of €80 per tonne of CO₂. Recalculate the NPV. How much of the result is cash?
 
 ::: {.content-visible when-meta="show_solutions"}
 **Solution:**
 
-Value of avoided emissions per year: $80 \cdot 250 = 20{,}000$. The decision-relevant cash flow rises to $62{,}000 + 20{,}000 = 82{,}000$.
+Value of avoided emissions per year: $80 \cdot 250 = 20{,}000$. Of this, $55 \cdot 250 = 13{,}750$ is a payment that Main-Spedition no longer has to make, and $(80 - 55) \cdot 250 = 6{,}250$ is the shadow surcharge. The decision-relevant cash flow rises to $62{,}000 + 20{,}000 = 82{,}000$.
+
+Decision NPV:
 
 $$C_0 = -450{,}000 + 82{,}000 \cdot 5.9713 = -450{,}000 + 489{,}646.60 = 39{,}646.60$$
 
-With the carbon price, the NPV is about **+€39,647**. Note: this is a decision NPV; the €20,000 per year is a shadow price, not a payment that reaches the company's account.
+Cash NPV, with the paid price only:
+
+$$C_0 = -450{,}000 + (62{,}000 + 13{,}750) \cdot 5.9713 = -450{,}000 + 452{,}325.98 = 2{,}325.98$$
+
+With the internal carbon price, the decision NPV is about **+€39,647**. Of this, about **€2,326** is the cash NPV for the owners; the remaining €37,321 ($6{,}250 \cdot 5.9713$) is the present value of the shadow surcharge, a value used for deciding, not money that reaches the company's account.
 :::
 
 #### Task 3: Break-even carbon price
 
-At which carbon price is the board indifferent? Compare the result with the German national CO₂ price on fuels of €55 per tonne (2025).
+At which carbon price is the board indifferent? Compare the result with the German national CO₂ price on fuels of €55 per tonne (2025), which Main-Spedition pays.
 
 ::: {.content-visible when-meta="show_solutions"}
 **Solution:**
 
 $$p_{CO_2}^{*} = \frac{79{,}779.40}{250 \cdot 5.9713} = \frac{79{,}779.40}{1{,}492.83} \approx 53.4$$
 
-The switch pays off if a tonne of CO₂ is worth at least about **€53**. That is just below the national CO₂ price of €55 per tonne that diesel already carries in Germany — so even a board that wants to count only cash should ask whether the forecast's fuel prices really exclude CO₂ costs, and how they are likely to develop over eight years.
+The switch pays off if a tonne of CO₂ is worth at least about **€53**. That is just below the €55 per tonne that Main-Spedition already pays on diesel, so even a board that counts only cash would switch, but only barely (cash NPV about +€2,326). With less than €2 per tonne to spare, the board should examine how the paid price is likely to develop over eight years and how reliable the savings forecast is.
 :::
 
 ## Exercise 3: A Dike for Fifty Years
@@ -142,9 +148,9 @@ Calculate each adviser's discount rate.
 
 Adviser A: $i = 0.1\% + 1.0 \cdot 1.3\% = 1.4\%$ (the Stern Review's rate).
 
-Adviser B: $i = 3.0\% + 1.0 \cdot 2.0\% = 5.0\%$ (the market-based logic of Nordhaus's illustration).
+Adviser B: $i = 3.0\% + 1.0 \cdot 2.0\% = 5.0\%$ (the market-based logic of an illustration by Nordhaus, 2006).
 
-Of the 3.6 percentage-point gap, 2.9 points come from $\delta$ and only 0.7 points from the different growth assumption.
+Both advisers set $\eta = 1$. Of the 3.6 percentage-point gap, 2.9 points therefore come from $\delta$ and only 0.7 points from the different growth assumption.
 :::
 
 #### Task 2: Build the dike?
@@ -166,9 +172,9 @@ $$C_0 = -3{,}000{,}000 + 150{,}000 \cdot 18.2559 = -3{,}000{,}000 + 2{,}738{,}38
 
 Adviser A recommends the dike (NPV ≈ **+€2.37 million**), Adviser B rejects it (NPV ≈ **−€0.26 million**).
 
-b) $1.014^{-50} \approx 0.499$ versus $1.05^{-50} \approx 0.087$: under A, a euro of damage avoided in Year 50 still counts about half a euro today; under B, less than nine cents — almost six times less. The advisers do not disagree about floods or about arithmetic; they disagree mainly about $\delta$, i.e. how much less the welfare of people living in 50 years should count simply because they live later — a value judgement (B's higher growth assumption adds a smaller, empirical disagreement on top).
+b) $1.014^{-50} \approx 0.499$ versus $1.05^{-50} \approx 0.087$: under A, a euro of damage avoided in Year 50 still counts about half a euro today; under B, less than nine cents — almost six times less. The advisers do not disagree about floods or about arithmetic; they disagree mainly about $\delta$, i.e. how much less the welfare of people living in 50 years should count simply because they live later — a value judgement (B's higher growth assumption adds a smaller, empirical disagreement on top). The elasticity $\eta$ is a value judgement too, but it does not separate the two here because both set it to 1.
 
-**Grading Notes:** full marks require naming the pure rate of time preference as the value-laden parameter.
+**Grading Notes:** full marks require naming the pure rate of time preference as the value-laden parameter on which the advisers differ.
 :::
 
 ## Exercise 4: Concepts and Transfer
@@ -197,7 +203,7 @@ g) All statements are false.
 - **a) Incorrect.** That is strategic misrepresentation; optimism bias is an honest error of judgement.
 - **b) Correct.** Its purpose is learning and better future forecasts, not blame.
 - **c) Correct.** It covered about 12.5 million cars and light trucks and was submitted to the regulator (NHTSA) against a proposed rule.
-- **d) Incorrect.** For an emitting project the carbon charge is an additional outflow and *lowers* the NPV; only avoided emissions raise it.
+- **d) Incorrect.** For an emitting project the carbon charge is deducted from the cash flows and *lowers* the NPV; only avoided emissions raise it.
 - **e) Incorrect.** $\delta$ is a value judgement about how to weight future generations; markets reveal interest rates, not ethics.
 - **f) Correct.** The discount factor $(1+i)^{-t}$ falls exponentially in $t$, so distant cash flows are hit hardest.
 - **g) Incorrect**, since b), c) and f) are correct.
@@ -210,7 +216,7 @@ A colleague argues: *"Ethics has no place in investment appraisal. The NPV at ou
 ::: {.content-visible when-meta="show_solutions"}
 **Solution:**
 
-The statement confuses a precise calculation with an objective one. The arithmetic of the NPV is indeed objective, but each of its inputs rests on judgements. *Whose numbers?* Forecasts are written by people with incentives and blind spots; without a reference-class check, a named owner and a post-investment audit, the "objective" NPV may simply reproduce optimism bias or strategic misrepresentation (Exercise 1: a 5.6% error wipes out the NPV). *Whose costs?* A cash-flow forecast counts only the company's own payments; leaving externalities such as CO₂ out is itself a decision — that they cost nothing — which an internal carbon price makes explicit (Exercise 2). *Whose future?* For long-lived projects the discount rate dominates the result, and its pure-time-preference component is a value judgement (Exercise 3). The appropriate response is not to replace the NPV with opinions but to make its judgements transparent: show the NPV with and without carbon price, the debiased forecast and the discount-rate sensitivity side by side.
+The statement confuses a precise calculation with an objective one. The arithmetic of the NPV is indeed objective, but each of its inputs rests on judgements. *Whose numbers?* Forecasts are written by people with incentives and blind spots; without a reference-class check, a named owner and a post-investment audit, the "objective" NPV may simply reproduce optimism bias or strategic misrepresentation (Exercise 1: a 5.6% error wipes out the NPV). *Whose costs?* A cash-flow forecast counts only the company's own payments; leaving externalities such as CO₂ out is itself a decision — that they cost nothing — which an internal carbon price makes explicit (Exercise 2). *Whose future?* For long-lived projects the discount rate dominates the result, and behind it stand value judgements, the pure rate of time preference and the elasticity $\eta$ (Exercise 3). The appropriate response is not to replace the NPV with opinions but to make its judgements transparent: show the cash NPV and the decision NPV with the internal carbon price, the debiased forecast and the discount-rate sensitivity side by side.
 
 **Grading Notes:** a good answer accepts the value of the NPV, identifies at least two of the three hidden judgements with an example, and proposes transparency rather than abandoning the calculation.
 :::

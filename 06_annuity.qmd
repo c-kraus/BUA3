@@ -13,7 +13,7 @@ Clipped to the front was a note from the purchasing manager: *"The compact unit 
 Clara put the note down. Even before calculating anything, she could see the difficulty. An NPV for the compact unit would describe three years of hardening; an NPV for the industrial unit would describe six. What, exactly, would a comparison of the two numbers measure?
 :::
 
-The purchasing manager has found a real gap in the toolkit. Chapter 4 made the net present value (NPV) the single yardstick for value creation, and Chapter 5 showed that a percentage such as the IRR can rank projects wrongly when they differ in *size*; this chapter asks what happens when they differ in *length*. An NPV is a sum of wealth created over a project's whole life. Put a three-year NPV next to a six-year NPV and you compare two answers to two different questions: what does the firm gain in three years, and what does it gain in six? Neither number says what the compact unit's owner does in years four to six.
+The purchasing manager has found a real gap in the toolkit. Chapter 4 made the net present value (NPV, symbol $C_0$) the single yardstick for value creation, and Chapter 5 showed that a percentage such as the IRR can rank projects wrongly when they differ in *size*; this chapter asks what happens when they differ in *length*. An NPV is a sum of wealth created over a project's whole life. Put a three-year NPV next to a six-year NPV and you compare two answers to two different questions: what does the firm gain in three years, and what does it gain in six? Neither number says what the compact unit's owner does in years four to six.
 
 The tool that settles this is not new. It is the Capital Recovery Factor from Chapter 2, the same factor a bank uses in Chapter 3 to turn a loan into equal instalments. The **annuity method** (dt. *Annuitätenmethode*) uses it to turn a project's NPV into an equal **annual value**. That annual value makes an abstract lump of wealth readable as a yearly figure, and it lets you compare projects of unequal life fairly, provided you are honest about one assumption: that the shorter project can be repeated. This chapter develops the idea, the formula and the assumption, and shows exactly when the method gives the wrong answer. Clara's own dossier is left for you to solve in the Vogt case.
 
@@ -36,13 +36,13 @@ For a *single* project, the annual value adds no new verdict. The CRF is always 
 
 ### The Mirror Principle: An Investment Is a Loan You Grant
 
-Recall the annuity loan from Chapter 3. At $t = 0$ the bank pays you the loan amount $C_0$. In each of the following $n$ years you pay the bank a constant amount $K = C_0 \cdot CRF(i, n)$. That constant payment does two jobs at once: it pays interest on the outstanding balance, and it repays principal, so that the debt is exactly zero after the last instalment.
+Recall the annuity loan from Chapter 3. At $t = 0$ the bank pays you the loan amount. We call it $I_0$ here, because the loan is about to become the mirror image of an investment (Chapter 3 wrote it as $C_0$, the symbol that has stood for the NPV since Chapter 4). In each of the following $n$ years you pay the bank a constant amount $K = I_0 \cdot CRF(i, n)$. That constant payment does two jobs at once: it pays interest on the outstanding balance, and it repays principal, so that the debt is exactly zero after the last instalment.
 
 Now turn the table around. When a firm invests $I_0$ in a project, *it* hands money over at $t = 0$, and the *project* pays money back in the following years. The payment pattern is the same; only the roles are swapped. The firm is the bank, and the project is the borrower. This is the **mirror principle**: an investment is a loan that the firm grants to its own project.
 
 | | At $t = 0$ | In years $t = 1, \dots, n$ | The CRF calculates … |
 |:--|:--|:--|:--|
-| **Annuity loan** (Chapter 3): you are the *borrower* | Bank pays you $C_0$ | You pay the bank $K$ | the instalment $K = C_0 \cdot CRF(i, n)$ you owe |
+| **Annuity loan** (Chapter 3): you are the *borrower* | Bank pays you $I_0$ | You pay the bank $K$ | the instalment $K = I_0 \cdot CRF(i, n)$ you owe |
 | **Investment**: you are the *lender* | You pay the project $I_0$ | The project pays you $CF_t$ | the **capital service** $I_0 \cdot CRF(i, n)$ the project owes you |
 
 The **capital service** (dt. *Kapitaldienst*) is the constant annual amount a project must earn just to pay back its investment with interest at $i$. A project that earns exactly this amount is like a borrower who pays every instalment on time and not a cent more: the money comes back, with interest, and nothing else is created. Whatever the project earns *above* the capital service is the annual value $d$.
@@ -231,7 +231,7 @@ The integrated Vogt case asks you to solve Clara's hardening dossier yourself. T
 
 ::: {.case-study}
 #### Case: Vogt Antriebstechnik — Basic or Heavy-Duty AGV?
-To move coupling housings between the welding cell and assembly, Vogt wants to buy an automated guided vehicle (AGV), a driverless transport cart (dt. *fahrerloses Transportfahrzeug*). Two offers do the same job and replace the same forklift shifts, so both save **€36,000 net per year**. The **basic AGV** costs **€100,000** and lasts **4 years**; the **heavy-duty AGV** costs **€170,000** and lasts **8 years**. Neither has a residual value. Vogt's cost of capital is **10%**. The supplier of the basic model has confirmed that it will offer an identical successor at the same price after four years.
+The new welding cell is due to go live on 1 January 2025. From then on, coupling housings have to move between the cell and assembly, and for this job Vogt wants to buy an automated guided vehicle (AGV), a driverless transport cart (dt. *fahrerloses Transportfahrzeug*), to be delivered and paid for on the same day ($t = 0$). Two offers do the same job and make the same forklift shifts unnecessary, so both save **€36,000 net per year**. The **basic AGV** costs **€100,000** and lasts **4 years**; the **heavy-duty AGV** costs **€170,000** and lasts **8 years**. Neither has a residual value. Vogt's cost of capital is **10%**. The supplier of the basic model has confirmed that it will offer an identical successor at the same price after four years.
 
 Clara's production manager wants the heavy-duty AGV: "Higher NPV, and we don't have to think about it again for eight years."
 
@@ -301,7 +301,7 @@ Many engineering choices compare machines that deliver *the same service*: two p
 
 ::: {.case-study}
 #### Case: Vogt Antriebstechnik — Standard or Variable-Speed Compressor?
-Vogt's compressed-air system needs a new compressor. Both offers deliver the same air volume.
+Vogt's machining hall runs on a compressed-air circuit of its own, separate from the supply of the assembly hall in Chapter 4. The compressor on this circuit has to be replaced. Both offers deliver the same air volume.
 
 | | Standard compressor | Variable-speed compressor |
 |:--|--:|--:|

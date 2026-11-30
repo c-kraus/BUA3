@@ -8,7 +8,7 @@
 #### Story: Three Questions for a Heat Pump
 Autumn 2026, Würzburg. Clara Voss has run Vogt Antriebstechnik GmbH for two and a half years now, and the plant's 30-year-old gas boiler is on its last legs. Two documents lie on her desk. The first is a one-page note from the production manager: a new gas condensing boiler, €150,000, "proven technology, lowest cost, decision recommended". The second is a glossy brochure from a heat-pump supplier: an industrial heat pump for €750,000, energy savings of €60,000 a year for twenty years, "350 tonnes of CO₂ avoided every year", and a payback period printed in bold.
 
-Clara has learned to calculate. She could discount both proposals in ten minutes. What stops her is something else. The brochure's savings forecast was written by the people who want to sell her the machine. The boiler note says nothing about the 350 tonnes of CO₂ that the gas option will keep emitting — they appear in nobody's cash flow. And the boiler will still be running in 2045, when her apprentices will be running the plant.
+Clara has learned to calculate. She could discount both proposals in ten minutes. What stops her is something else. The brochure's savings forecast was written by the people who want to sell her the machine. The boiler note says nothing about the 350 tonnes of CO₂ that the gas option will keep emitting — neither document puts a single euro on them. And the boiler will still be running in 2045, when her apprentices will be running the plant.
 
 She writes three questions on a sticky note and attaches it to the folder: *Whose numbers? Whose costs? Whose future?*
 :::
@@ -63,13 +63,13 @@ The Pinto's rear fuel tank *was* a real problem: in 1978 NHTSA found the fuel sy
 Two lessons survive the correction. First, putting a money value on a statistical life is not in itself the scandal — regulators do it routinely, and the \$200,000 came from the regulator. The ethical questions are *whose* costs are counted, *who* sets the values and whether the calculation is open to scrutiny. Second, a vivid story is a forecast about the past; it deserves the same audit as any other number.
 :::
 
-The constructive answer is to bring externalities into the calculation instead of arguing about them in the margins. For greenhouse gases, many companies use an **internal carbon price**: a price per tonne of CO₂ that the company charges itself in its investment appraisals, whether or not the law requires it. Part of that price is already real cash. In Germany, natural gas carries a national CO₂ price of €55 per tonne in 2025 and €55–65 in 2026, and EU emission allowances — permits that power plants and factories must hold for each tonne they emit — averaged roughly €85 per tonne in 2023 and €67 in 2024. The rest is a deliberate choice to count a cost the company imposes on others. Either way, the externality becomes a line in the spreadsheet.
+The constructive answer is to bring externalities into the calculation instead of arguing about them in the margins. For greenhouse gases, many companies use an **internal carbon price**: a price per tonne of CO₂ that the company charges itself in its investment appraisals, whether or not the law requires it. Part of that price is already real cash. In Germany, natural gas carries a national CO₂ price of €55 per tonne in 2025 and €55–65 in 2026, and EU emission allowances — permits that power plants and factories must hold for each tonne they emit — averaged roughly €85 per tonne in 2023 and €67 in 2024. The rest is a deliberate choice to count a cost the company imposes on others. Either way, the externality becomes a line in the spreadsheet; Step 2 of the Method section shows how to keep the two parts apart.
 
 ### Whose Future? The Discount Rate as a Value Judgement
 
 Chapter 1 started from a simple claim: a euro today is worth more than a euro tomorrow, because you could invest it, because inflation erodes it and because the future is risky. Discounting at a rate $i$ is the arithmetic of that claim. Over five or ten years, the choice of $i$ is mostly a question of the company's cost of capital. Over fifty or a hundred years it becomes something else: a statement about how much the well-being of people who are not yet born counts compared with our own.
 
-Climate policy forced economists to confront this. The **Stern Review** (2006), commissioned by the UK government, discounted the future at a real rate of about 1.4% a year. Its core ingredient was a *pure rate of time preference* — the discount applied to someone's welfare simply because it comes later — of only 0.1%, on the argument that counting a person less merely for living later is ethically indefensible. William Nordhaus, who later received the Nobel Prize for his climate-economy models, objected that the discount rate must be consistent with what capital actually earns: his model used a pure rate of time preference of 1.5% a year and was calibrated to market interest rates and returns on capital, which he put well above 1.4% (Nordhaus, 2007). The two positions are not separated by climate science. Nordhaus himself located "virtually the entire difference" between the Review and other studies in the treatment of discounting; the social cost of carbon recommended by the Review was almost twenty times the result of his own standard model run.
+Climate policy forced economists to confront this. The **Stern Review** (2006), commissioned by the UK government, discounted the future at a real rate of about 1.4% a year. Its core ingredient was a *pure rate of time preference* — the discount applied to someone's welfare simply because it comes later — of only 0.1%, on the argument that counting a person less merely for living later is ethically indefensible. William Nordhaus, who later received the Nobel Prize for his climate-economy models, objected that the discount rate must be consistent with what capital actually earns. His DICE model of 2007 combined a pure rate of time preference of 1.5% a year with a stronger weight on inequality between generations than the Review's (see Step 3), a pairing chosen to match market interest rates and savings rates; it implies a real return on capital of about 5.5%, far above 1.4% (Nordhaus, 2007). The two positions are not separated by climate science. In Nordhaus's reading, the Review's conclusions depend decisively on a near-zero time preference combined with a specific utility function, and the central difference between the Review and many other economic models lies in the return on capital that this combination implies. The Review's estimate of the social cost of carbon — the monetary value of the damage done by emitting one more tonne — was ten times the result of his own standard model run (Nordhaus, 2007).
 
 The same tension now sits inside official numbers. Germany's Federal Environment Agency (Umweltbundesamt) recommends that a tonne of CO₂ emitted in 2026 be valued at **€350** if future damages are discounted with a pure rate of time preference of 1%, and at **€1,000** if present and future generations are weighted equally (0%), both in 2025 prices (Umweltbundesamt, 2026, *Methodenkonvention 4.0*). Same tonne, same climate science, a factor of almost three — and the difference is a value judgement about whose future counts how much.
 
@@ -111,21 +111,31 @@ An internal carbon price $p_{CO_2}$ (euros per tonne) enters the NPV as an addit
 
 $$C_0 = -I_0 + \sum_{t=1}^{n} \frac{CF_t - p_{CO_2} \cdot E_t}{(1+i)^t}$$ {#eq-npv-carbon}
 
-If the cash flow, the emissions and the price are constant, the familiar annuity shortcut applies: $C_0 = -I_0 + (CF - p_{CO_2} \cdot E) \cdot PVIFA(i,\,n)$.
+Here $CF_t$ is the cash flow forecast *before any carbon cost*. If the cash flow, the emissions and the price are constant, the familiar annuity shortcut applies: $C_0 = -I_0 + (CF - p_{CO_2} \cdot E) \cdot PVIFA(i,\,n)$.
 
-**Example:** A gas-fired drying oven costs €400,000 and saves €70,000 a year for ten years at $i = 10\%$, but emits 150 tonnes of CO₂ a year. For simplicity, the forecast contains no carbon cost at all. With $PVIFA(10\%,\,10) = 6.1446$:
+The internal carbon price usually consists of two parts that must be kept apart:
+
+$$p_{CO_2} = p_{CO_2}^{paid} + p_{CO_2}^{shadow}$$ {#eq-carbon-split}
+
+The first part, $p_{CO_2}^{paid}$, is the carbon price the company actually pays. For gas and diesel in Germany this is the national fuel CO₂ price; this chapter takes it as €55 per tonne and, for simplicity, holds it constant. The second part, $p_{CO_2}^{shadow}$, is the **shadow surcharge** from the paid price up to the internal price (with an internal price of €100, it is €45). It is not a payment, only a value used for deciding. Inserting only $p_{CO_2}^{paid}$ into @eq-npv-carbon gives the **cash NPV** for the owners; inserting the full internal price gives the **decision NPV**. Before deducting anything, check what the forecast already contains: if its energy costs include the paid carbon price, deduct only the surcharge, otherwise the paid part is counted twice.
+
+**Example:** A gas-fired drying oven costs €400,000 and saves €70,000 a year for ten years at $i = 10\%$, but emits 150 tonnes of CO₂ a year. For simplicity, the forecast contains no carbon cost at all. The company pays €55 per tonne on its gas and has set an internal carbon price of €100. With $PVIFA(10\%,\,10) = 6.1446$, the forecast as it stands gives
 
 $$C_0 = -400{,}000 + 70{,}000 \cdot 6.1446 = 30{,}122$$
 
-With an internal carbon price of €100 per tonne, each year carries an extra charge of $100 \cdot 150 = 15{,}000$:
+The paid carbon price takes $55 \cdot 150 = 8{,}250$ a year out of the company's account. The cash NPV is therefore
 
-$$C_0 = -400{,}000 + (70{,}000 - 15{,}000) \cdot 6.1446 = -400{,}000 + 337{,}953 = -62{,}047$$
+$$C_0 = -400{,}000 + (70{,}000 - 8{,}250) \cdot 6.1446 = -400{,}000 + 379{,}429 = -20{,}571$$
 
-Rather than arguing about the "right" carbon price, ask the decision-relevant question: at what price does the decision flip? Setting @eq-npv-carbon to zero gives the **break-even carbon price**:
+The shadow surcharge adds a charge of $45 \cdot 150 = 6{,}750$ a year, so that the full €100 per tonne is deducted. The decision NPV is
+
+$$C_0 = -400{,}000 + (70{,}000 - 8{,}250 - 6{,}750) \cdot 6.1446 = -400{,}000 + 337{,}953 = -62{,}047$$
+
+Rather than arguing about the "right" carbon price, ask the decision-relevant question: at what price does the decision flip? Setting @eq-npv-carbon to zero gives the **break-even carbon price**, a total price per tonne that includes any part already paid:
 
 $$p_{CO_2}^{*} = \frac{C_0^{\text{without carbon}}}{E \cdot PVIFA(i,\,n)}$$ {#eq-breakeven-carbon}
 
-For the oven, $p_{CO_2}^{*} = 30{,}122 \,/\, (150 \cdot 6.1446) \approx 32.7$ euros per tonne. The oven creates value only if CO₂ is worth less than about €33 per tonne — below the price that German gas users already pay. That is a far more useful statement for a board than "NPV +€30,122".
+For the oven, $p_{CO_2}^{*} = 30{,}122 \,/\, (150 \cdot 6.1446) \approx 32.7$ euros per tonne. The oven creates value only if a tonne of CO₂ costs less than about €33 — below the €55 that the company already pays, so even the cash NPV is negative. That is a far more useful statement for a board than "NPV +€30,122".
 
 ::: {.drag-exercise}
 An internal carbon price turns an *externality* into a cash-flow line: the project's annual emissions are multiplied by the *carbon price* and deducted before discounting, and the price at which the NPV becomes zero is the *break-even carbon price*.
@@ -137,11 +147,13 @@ For a company project over ten or twenty years, the discount rate is the cost of
 
 $$i = \delta + \eta \cdot g$$ {#eq-ramsey}
 
-Here $\delta$ is the **pure rate of time preference** (how much less we weight someone's welfare simply because it comes later), $g$ is the expected growth rate of consumption per head, and $\eta$ measures how quickly an extra euro loses value as people get richer. Note that $g$ here is the growth of consumption per head in the whole economy, not the growth rate of payments or dividends in the growing perpetuity of Chapters 2 and 3. The second term is an economic argument: if our grandchildren will be richer, a euro of damage costs them less well-being than it would cost us. The first term is a pure value judgement.
+Here $\delta$ is the **pure rate of time preference** (how much less we weight someone's welfare simply because it comes later), $g$ is the expected growth rate of consumption per head, and $\eta$, the **elasticity** of the marginal utility of consumption (in short, the consumption elasticity), measures how quickly an extra euro loses value as people get richer. Note that $g$ here is the growth of consumption per head in the whole economy, not the growth rate of payments or dividends in the growing perpetuity of Chapters 2 and 3.
 
-The Stern Review's rate follows directly: $\delta = 0.1\%$, $\eta = 1$ and $g = 1.3\%$ give $i = 0.1\% + 1 \cdot 1.3\% = 1.4\%$. Nordhaus started from the other end — the market: in his own illustration, an observed real return on capital of about 5% and consumption growth of 2% imply, with the same $\eta = 1$, a pure rate of time preference of $\delta = 5\% - 1 \cdot 2\% = 3\%$ (Nordhaus, 2007). (His DICE model reaches similar market rates with $\delta = 1.5\%$ and a higher $\eta = 2$.) The disagreement comes down mainly to one symbol: $\delta = 0.1\%$ or $\delta = 3\%$.
+The three symbols are different in kind. The growth rate $g$ is a forecast: economists can disagree about it, but evidence can inform it. The term $\eta \cdot g$ carries an economic argument: if our grandchildren will be richer, a euro of damage costs them less well-being than it would cost us. *How much* less, however, is set by $\eta$, and $\eta$ is a value judgement about how strongly inequality between generations should count: the higher $\eta$, the less an extra euro for richer descendants weighs against a euro today. The pure rate of time preference $\delta$ is the second value judgement. Nordhaus calls both parameters normative and stresses that what drives the result is their combination, working through the return on capital: with the Review's near-zero $\delta = 0.1\%$ but $\eta = 3$, his model arrives at almost the same optimal carbon price as his standard run (Nordhaus, 2007).
 
-Over long horizons, that one symbol dominates everything else. The table shows the present value of a climate damage of €1,000,000 occurring in the future:
+The Stern Review's rate follows directly: $\delta = 0.1\%$, $\eta = 1$ and $g = 1.3\%$ give $i = 0.1\% + 1 \cdot 1.3\% = 1.4\%$. Nordhaus started from the other end — the market. In an illustration in the working-paper version of his critique, he assumes a real return on capital of 5% and consumption growth of 2%; with the same $\eta = 1$, these imply a pure rate of time preference of $\delta = 5\% - 1 \cdot 2\% = 3\%$ (Nordhaus, 2006, NBER Working Paper 12741). In this illustration, where both sides use $\eta = 1$, the disagreement comes down mainly to one symbol, $\delta = 0.1\%$ or $\delta = 3\%$: it accounts for 2.9 of the 3.6 percentage points between 1.4% and 5%. His DICE model of 2007 reaches a market rate by a different route, with $\delta = 1.5\%$ and $\eta = 2$, which together with the model's projected consumption growth gives about 5.5% (Nordhaus, 2007). There, $\delta$ explains only 1.4 of the 4.1 points separating it from the Review; the other 2.7 come from the term $\eta \cdot g$, with its higher elasticity and faster growth.
+
+Over long horizons, the resulting discount rate dominates everything else. The table shows the present value of a climate damage of €1,000,000 occurring in the future:
 
 | Damage occurs in | PV at $i$ = 1.4% (€) | PV at $i$ = 5% (€) | Ratio |
 |---|---:|---:|---:|
@@ -188,15 +200,15 @@ The first case brings all four steps together on the decision from the opening s
 
 Vogt's old gas boiler supplies process heat for the washing and drying lines and must be replaced in 2027. The production manager proposes a new gas condensing boiler for €150,000. The alternative is an industrial heat pump (dt. *Wärmepumpe*) for €750,000. Clara evaluates the heat pump as an **incremental investment** over the boiler, as in Chapter 5: an additional €600,000 today in exchange for lower energy costs.
 
-**The supplier's forecast:** net energy-cost savings (lower gas bill minus higher electricity bill) of **€60,000 a year** for **20 years**, no residual value, and **350 tonnes of CO₂** avoided per year. The energy prices in the forecast exclude any CO₂ costs. Vogt's cost of capital is **10%**; the board has adopted an internal carbon price of **€100 per tonne**.
+**The supplier's forecast:** net energy-cost savings (lower gas bill minus higher electricity bill) of **€60,000 a year** for **20 years**, no residual value, and **350 tonnes of CO₂** avoided per year. The energy prices in the forecast exclude any CO₂ costs. On its gas, however, Vogt pays the national fuel CO₂ price, assumed to stay at **€55 per tonne** for the whole period; for simplicity, treat the 350 tonnes as gas emissions subject to this price and neglect any carbon cost in the electricity price. Vogt's cost of capital is **10%**; the board has adopted an internal carbon price of **€100 per tonne**.
 
 **The complication:** Vogt's energy consultant has seen comparable installations. On average they delivered **20% less** than the suppliers' forecasts, because real operating temperatures were higher than assumed — which also means roughly 20% fewer avoided emissions.
 
 **Tasks:**
 
-1. Calculate the NPV of the incremental investment on the supplier's forecast, without and with the internal carbon price.
-2. Debias the forecast and recalculate both NPVs. Determine the break-even carbon price.
-3. Show the sensitivity of the debiased NPV to the discount rate (4% to 12%) for carbon prices of €0, €100 and €350 per tonne (the Umweltbundesamt value at 1% time preference). Interpret the pattern.
+1. Calculate the NPV of the incremental investment on the supplier's forecast in three versions: ignoring CO₂ altogether, as cash NPV (with the €55 Vogt pays) and as decision NPV (with the internal carbon price).
+2. Debias the forecast and recalculate the three NPVs. Determine the break-even carbon price.
+3. Show the sensitivity of the debiased NPV to the discount rate (4% to 12%) for carbon prices of €0, €55, €100 and €350 per tonne (the last is the Umweltbundesamt value at 1% time preference). Interpret the pattern.
 4. Apply the transparency checklist to the two proposals on Clara's desk.
 5. Make a justified recommendation.
 
@@ -207,41 +219,53 @@ All NPVs use the annuity shortcut with $PVIFA(10\%,\,20) = 8.5136$ from the fact
 
 **1. Supplier's forecast**
 
-Without carbon price:
+Ignoring CO₂ altogether:
 
 $$C_0 = -600{,}000 + 60{,}000 \cdot 8.5136 = -600{,}000 + 510{,}816 = -89{,}184$$
 
-With carbon price: the avoided emissions are a benefit of $100 \cdot 350 = 35{,}000$ per year.
+Cash NPV: on the avoided emissions Vogt saves a payment of $55 \cdot 350 = 19{,}250$ a year.
 
-$$C_0 = -600{,}000 + (60{,}000 + 35{,}000) \cdot 8.5136 = -600{,}000 + 808{,}792 = 208{,}792$$
+$$C_0 = -600{,}000 + (60{,}000 + 19{,}250) \cdot 8.5136 = -600{,}000 + 674{,}703 = 74{,}703$$
 
-Even the supplier's own numbers only work once CO₂ is priced.
+Decision NPV: the shadow surcharge adds a benefit of $45 \cdot 350 = 15{,}750$ a year, so that each avoided tonne counts with €100.
+
+$$C_0 = -600{,}000 + (60{,}000 + 19{,}250 + 15{,}750) \cdot 8.5136 = -600{,}000 + 808{,}792 = 208{,}792$$
+
+The supplier's own numbers only work once CO₂ is counted; the price Vogt already pays on its gas is enough to turn the sign.
 
 **2. Debiased forecast**
 
-Haircut $h = 20\%$ on savings and avoided emissions: savings $60{,}000 \cdot 0.8 = 48{,}000$; avoided emissions $350 \cdot 0.8 = 280$ tonnes, worth $100 \cdot 280 = 28{,}000$ a year.
+Haircut $h = 20\%$ on savings and avoided emissions: savings $60{,}000 \cdot 0.8 = 48{,}000$; avoided emissions $350 \cdot 0.8 = 280$ tonnes, which save a payment of $55 \cdot 280 = 15{,}400$ and carry a shadow surcharge of $45 \cdot 280 = 12{,}600$ a year.
+
+Ignoring CO₂ altogether:
 
 $$C_0^{adj} = -600{,}000 + 48{,}000 \cdot 8.5136 = -600{,}000 + 408{,}653 = -191{,}347$$
 
-$$C_0^{adj} = -600{,}000 + (48{,}000 + 28{,}000) \cdot 8.5136 = -600{,}000 + 647{,}034 = 47{,}034$$
+Cash NPV:
+
+$$C_0^{adj} = -600{,}000 + (48{,}000 + 15{,}400) \cdot 8.5136 = -600{,}000 + 539{,}762 = -60{,}238$$
+
+Decision NPV:
+
+$$C_0^{adj} = -600{,}000 + (48{,}000 + 15{,}400 + 12{,}600) \cdot 8.5136 = -600{,}000 + 647{,}034 = 47{,}034$$
 
 Break-even carbon price (@eq-breakeven-carbon; here the emissions are *avoided*, so the carbon value must cover the negative NPV without carbon):
 
 $$p_{CO_2}^{*} = \frac{-C_0^{adj,\,\text{without carbon}}}{E \cdot PVIFA(10\%,\,20)} = \frac{191{,}347}{280 \cdot 8.5136} = \frac{191{,}347}{2{,}383.8} \approx 80.3$$
 
-The heat pump creates value for Vogt if a tonne of CO₂ is worth at least about **€80**.
+The heat pump creates value for Vogt if a tonne of CO₂ is worth at least about **€80**: the €55 Vogt pays plus a shadow surcharge of about €25.
 
 **3. Discount-rate sensitivity (debiased forecast, NPV in €)**
 
-| $i$ | $PVIFA(i,\,20)$ | €0 per tonne | €100 per tonne | €350 per tonne |
-|---|---:|---:|---:|---:|
-| 4% | 13.5903 | 52,334 | 432,863 | 1,384,184 |
-| 6% | 11.4699 | −49,445 | 271,712 | 1,074,605 |
-| 8% | 9.8181 | −128,731 | 146,176 | 833,443 |
-| 10% | 8.5136 | −191,347 | 47,034 | 642,986 |
-| 12% | 7.4694 | −241,469 | −32,326 | 490,532 |
+| $i$ | $PVIFA(i,\,20)$ | €0 per tonne (CO₂ ignored) | €55 per tonne (paid: cash NPV) | €100 per tonne (internal price) | €350 per tonne (UBA) |
+|---|---:|---:|---:|---:|---:|
+| 4% | 13.5903 | 52,334 | 261,625 | 432,863 | 1,384,184 |
+| 6% | 11.4699 | −49,445 | 127,192 | 271,712 | 1,074,605 |
+| 8% | 9.8181 | −128,731 | 22,468 | 146,176 | 833,443 |
+| 10% | 8.5136 | −191,347 | −60,238 | 47,034 | 642,986 |
+| 12% | 7.4694 | −241,469 | −126,440 | −32,326 | 490,532 |
 
-Each cell is $(48{,}000 + p_{CO_2} \cdot 280) \cdot PVIFA(i,\,20) - 600{,}000$. All the cost comes today and the benefits are spread over twenty years, so the NPV reacts strongly to the discount rate: without a carbon price the heat pump breaks even at about 5% (its IRR), with €100 per tonne at about 11%. The two judgements interact: a company that discounts heavily *and* ignores carbon will never invest; one that discounts moderately *or* prices carbon will. The €350 column reflects no different science, only a different time preference — the agency's equal-weighting value of €1,000 would raise every cell further.
+Each cell is $(48{,}000 + p_{CO_2} \cdot 280) \cdot PVIFA(i,\,20) - 600{,}000$. All the cost comes today and the benefits are spread over twenty years, so the NPV reacts strongly to the discount rate. If CO₂ is ignored, only a discount rate below about 5% makes the project pay (its IRR on energy savings alone); with the €55 that Vogt pays, it pays up to about 8.5%, and with €100 per tonne up to about 11%. The two judgements interact: the more heavily a company discounts, the higher the carbon price must be before the heat pump pays. The step from the Umweltbundesamt's €350 to its equal-weighting value of €1,000 reflects no different science, only a different time preference; at €1,000, every cell would be higher still than at €350.
 
 **4. Transparency checklist**
 
@@ -250,17 +274,17 @@ Each cell is $(48{,}000 + p_{CO_2} \cdot 280) \cdot PVIFA(i,\,20) - 600{,}000$. 
 | Who prepared and who signs the forecast? | Supplier's sales team; nobody at Vogt | Production manager, unsigned | Vogt's production manager signs the debiased forecast |
 | Key assumptions written down? | Operating temperatures and hours missing | None stated | Disclose temperatures, hours, energy prices |
 | Reference-class check? | No | No | 20% haircut from comparable installations |
-| Externalities identified and priced? | CO₂ as a marketing claim only | CO₂ not mentioned | 280 tonnes priced at €100; refrigerant and noise named |
+| Externalities identified and priced? | CO₂ as a marketing claim only | CO₂ not mentioned | 280 tonnes priced at €100 (€55 paid, €45 shadow surcharge); refrigerant and noise named |
 | Discount rate justified, sensitivity shown? | Payback only | No | Sensitivity table 4–12% |
 | Post-investment audit scheduled? | No | No | Audit after 24 months: metered savings vs. forecast |
 
-Neither proposal passes. The boiler note fails *more* quietly: by not mentioning CO₂, it makes a value judgement — that the emissions cost nothing — without anyone having taken it.
+Neither proposal passes. The boiler note fails *more* quietly: by not mentioning CO₂, it leaves out a payment Vogt will have to make and, on top of that, makes a value judgement — that the damage beyond this payment counts for nothing — without anyone having taken it.
 
 **5. Recommendation**
 
-Clara should recommend the heat pump, with conditions. On a debiased forecast and at Vogt's 10% cost of capital, it creates value if CO₂ is worth at least about €80 per tonne — close to what EU allowances traded at in 2023 and above the German fuel CO₂ price of €55–65. For an asset running into the 2040s, the board's €100 per tonne is a defensible, not an extreme, assumption. The presentation states the trade-off openly: at a carbon price of zero the heat pump destroys about €191,000 of value for Vogt's owners; at €100 per tonne it creates about €47,000. The decision rests on a judgement the board has made explicitly. Conditions: a contractual savings guarantee from the supplier, a debiased forecast signed by Vogt's production manager, and a post-investment audit after 24 months comparing metered energy use with the forecast.
+Clara should recommend the heat pump, with conditions. On a debiased forecast and at Vogt's 10% cost of capital, it creates value if CO₂ is worth at least about €80 per tonne — close to what EU allowances traded at in 2023 and above the German fuel CO₂ price of €55–65. For an asset running into the 2040s, the board's €100 per tonne is a defensible, not an extreme, assumption. The presentation states the trade-off openly: in cash terms, with the €55 per tonne that Vogt actually pays, the heat pump destroys about €60,000 of value for Vogt's owners; with the shadow surcharge up to the internal price of €100, the decision NPV is about +€47,000. The decision rests on a judgement the board has made explicitly. Conditions: a contractual savings guarantee from the supplier, a debiased forecast signed by Vogt's production manager, and a post-investment audit after 24 months comparing metered energy use with the forecast.
 
-Remember what the €100 is: a *shadow price* — a value used for deciding, not a payment. The NPV with carbon is a decision NPV that includes costs borne by others; the NPV without carbon remains the cash NPV for Vogt's owners. Showing both side by side *is* the transparency.
+Remember what the €100 consists of: €55 are real money that Vogt pays on its gas, and only the surcharge of €45 is a *shadow price* — a value used for deciding, not a payment. The NPV at €100 is a decision NPV that includes costs borne by others; the NPV at €55 is the cash NPV for Vogt's owners. Showing both side by side *is* the transparency.
 :::
 :::
 
@@ -269,7 +293,7 @@ Remember what the €100 is: a *shadow price* — a value used for deciding, not
 ::: {.case-study}
 #### Case: Vogt Antriebstechnik — Auditing the Welding-Cell Forecast
 
-In 2024 Clara approved the automated welding cell from the Vogt case on the basis of the production manager's forecast: €300,000 investment, €85,000 net cash inflow in Year 1, €80,000 in Years 2–5, €25,000 residual value, cost of capital 10% — an NPV of +€23,331. In January 2027, two years after the cell went live, the post-investment audit shows: integration with the existing line pushed the investment to **€336,000**; actual net cash inflows were **€61,000** in Year 1 and **€66,000** in Year 2; based on current performance, the controller re-forecasts **€72,000** for each of Years 3–5. The residual value is unchanged.
+In 2024 Clara approved the automated welding cell from the Vogt case on the basis of the production manager's forecast: €300,000 investment, €85,000 net cash inflow in Year 1 (including €15,000 one-off proceeds from selling the displaced manual welding stations), €80,000 in Years 2–5, €25,000 residual value, cost of capital 10% — an NPV of +€23,331. In January 2027, two years after the cell went live, the post-investment audit shows: integration with the existing line pushed the investment to **€336,000**; actual net cash inflows were **€61,000** in Year 1 (the sale proceeds arrived as planned, so the whole shortfall is operating) and **€66,000** in Year 2; based on current performance, the controller re-forecasts **€72,000** for each of Years 3–5. The residual value is unchanged.
 
 **Tasks:**
 
@@ -297,7 +321,7 @@ The cost overrun of €36,000 occurs at $t = 0$ and reduces the NPV one-to-one b
 
 **3. Using the audit**
 
-The money is spent; the audit cannot undo the decision, and using it to find a scapegoat would only teach people to forecast defensively or to avoid audits. Its value lies in the next decision. Vogt now has its own reference class for automation projects: a 12% cost overrun on integration and a ramp-up year far below plan. The next forecast should carry an explicit cost uplift and a lower first-year cash flow, the forecaster should sign it, and the audit should be announced at approval — the haircut logic of the heat-pump case, learned from Vogt's own data rather than a consultant's.
+The money is spent; the audit cannot undo the decision, and using it to find a scapegoat would only teach people to forecast defensively or to avoid audits. Its value lies in the next decision. Vogt now has a first data point for its own reference class for automation projects: a 12% cost overrun on integration and a ramp-up year far below plan. A single project is not yet a reference class, so the figure should be read together with the house bank's benchmark of April 2024 (10% higher cost, 10% lower cash inflows; Vogt case, Task 6). The next forecast should carry an explicit cost uplift and a lower first-year cash flow, the forecaster should sign it, and the audit should be announced at approval — the haircut logic of the heat-pump case, now beginning to draw on Vogt's own data as well.
 :::
 :::
 

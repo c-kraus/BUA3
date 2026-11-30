@@ -115,11 +115,11 @@
 
     <div class="controls">
         <div class="ctrl">
-            <label>Present Value (PV) <span class="val" id="pvDisp">€ 1,000</span></label>
+            <label>Present Value (PV) <span class="val" id="pvDisp">€1,000.00</span></label>
             <input type="range" id="pvSl" min="500" max="10000" step="500" value="1000">
         </div>
         <div class="ctrl">
-            <label>Interest Rate (i) <span class="val" id="iDisp">8 %</span></label>
+            <label>Interest Rate (i) <span class="val" id="iDisp">8%</span></label>
             <input type="range" id="iSl" min="1" max="20" step="1" value="8">
         </div>
         <div class="ctrl">
@@ -136,12 +136,12 @@
         <div class="rbox pv">
             <div class="rlabel">Present Value — t = 0</div>
             <div class="rformula" id="pvFml">PV = FV × (1 + i)⁻ⁿ</div>
-            <div class="ramount" id="pvAmt">€ 1,000.00</div>
+            <div class="ramount" id="pvAmt">€1,000.00</div>
         </div>
         <div class="rbox fv">
             <div class="rlabel">Future Value — t = n</div>
             <div class="rformula" id="fvFml">FV = PV × (1 + i)ⁿ</div>
-            <div class="ramount" id="fvAmt">€ 1,360.49</div>
+            <div class="ramount" id="fvAmt">€1,360.49</div>
         </div>
     </div>
 </div>
@@ -154,12 +154,12 @@
     var svg  = document.getElementById('tl');
 
     function fmtEur(v) {
-        return '€ ' + v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return '€' + v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
     function fmtShort(v) {
-        if (v >= 1000000) return '€ ' + (v / 1000000).toFixed(2) + ' M';
-        if (v >= 1000)    return '€ ' + Math.round(v).toLocaleString('de-DE');
-        return '€ ' + v.toFixed(0);
+        if (v >= 1000000) return '€' + (v / 1000000).toFixed(2) + ' M';
+        if (v >= 1000)    return '€' + Math.round(v).toLocaleString('en-GB');
+        return '€' + v.toFixed(0);
     }
 
     function makeSVG(tag, attrs) {
@@ -184,7 +184,7 @@
         var fv = pv * Math.pow(1 + i, n);
 
         document.getElementById('pvDisp').textContent = fmtEur(pv);
-        document.getElementById('iDisp').textContent  = iSl.value + ' %';
+        document.getElementById('iDisp').textContent  = iSl.value + '%';
         document.getElementById('nDisp').textContent  = n;
         document.getElementById('pvAmt').textContent  = fmtEur(pv);
         document.getElementById('fvAmt').textContent  = fmtEur(fv);

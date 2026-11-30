@@ -43,13 +43,13 @@ The interest stack below makes the layers visible. Hover over each layer and ask
 ::: {.widget}
 <iframe src="assets/ch01/intereststack.html"
         width="100%" height="560px" frameborder="0"
-        title="The Interest Stack: risk-free rate, inflation premium and risk premium as layers of the nominal interest rate">
+        title="The Interest Stack: real risk-free rate, inflation premium and risk premium as layers of the nominal interest rate">
 </iframe>
 :::
 
 ::: {.flip-card}
 #### Risk-Free Rate
-The interest rate on a borrower who will pay with certainty. In theory it is the pure price of time; in practice it is approximated by the yield on top-rated government bonds of the same maturity. It is quoted in nominal terms, so it already contains expected inflation unless it is explicitly stated as a real rate.
+The interest rate on a borrower who will pay with certainty. The *real* risk-free rate is the pure price of time in a world without inflation. The *nominal* risk-free rate adds expected inflation: nominal ≈ real + expected inflation. Quoted rates are nominal unless stated otherwise, so the yield on top-rated government bonds of the same maturity is the usual proxy for the nominal risk-free rate.
 :::
 
 ### Nominal and Real Interest
@@ -122,7 +122,7 @@ The widget below plots both curves for a starting capital of €1,000. Set the r
 
 ::: {.widget}
 <iframe src="assets/ch01/effektzinseszins.html"
-        width="100%" height="620px" frameborder="0"
+        width="100%" height="780px" frameborder="0"
         title="Simple vs. compound interest: growth of 1,000 euros over time for an adjustable interest rate and duration">
 </iframe>
 :::

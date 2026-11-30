@@ -76,7 +76,7 @@ The landlord's business plan simply assumes an "average summer" every year. Calc
 
 $$C_0(\text{average}) = -120{,}000 + 38{,}000 \cdot 3.312127 = 5{,}861$$
 
-The plan shows €5,861, more than twice the expected NPV of €2,549. The difference, $(38{,}000 - 37{,}000) \cdot 3.312127 = 3{,}312$, arises because the "average summer" is the **most likely** outcome, not the **expected** one: the rainy summer lies much further below it (−€23,000) than the sunny summer lies above it (+€12,000), so the probability-weighted average is lower.
+The plan shows €5,861, more than twice the expected NPV of €2,549. The difference, $(38{,}000 - 37{,}000) \cdot 3.312127 = 3{,}312$, arises because the "average summer" is the **most likely** outcome, not the **expected** one. Weighted with its probability, the shortfall of a rainy summer ($0.2 \cdot 23{,}000 = 4{,}600$) exceeds the gain of a sunny summer ($0.3 \cdot 12{,}000 = 3{,}600$), so the expected cash flow lies €1,000 below the most likely one.
 
 Break-even cash flow: $120{,}000 / 3.312127 = 36{,}230$. The expected cash flow may fall by only $37{,}000 - 36{,}230 = 770$ per year, i.e. **about 2.1%**, before the expected NPV becomes negative.
 :::

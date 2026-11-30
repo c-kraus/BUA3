@@ -79,15 +79,15 @@
 <body>
 <div class="card">
     <div class="card-title">Bond Valuation: Cash Flows &amp; the Price-Yield Relationship</div>
-    <div class="card-sub">Drag the YTM slider. When YTM &gt; Coupon → Discount. When YTM &lt; Coupon → Premium. Par value is fixed at € 1,000.</div>
+    <div class="card-sub">Drag the YTM slider. When YTM &gt; Coupon → Discount. When YTM &lt; Coupon → Premium. Par value is fixed at €1,000.</div>
 
     <div class="controls">
         <div class="ctrl">
-            <label>Coupon Rate (c) <span class="val" id="cDisp">5 %</span></label>
+            <label>Coupon Rate (c) <span class="val" id="cDisp">5%</span></label>
             <input type="range" id="cSl" min="1" max="12" step="0.5" value="5">
         </div>
         <div class="ctrl">
-            <label>Market Rate / YTM (r) <span class="val" id="rDisp">7 %</span></label>
+            <label>Market Rate / YTM (r) <span class="val" id="rDisp">7%</span></label>
             <input type="range" id="rSl" min="1" max="12" step="0.5" value="7">
         </div>
         <div class="ctrl">
@@ -98,8 +98,8 @@
 
     <div class="price-badge">
         <div>
-            <div class="price-main" id="priceMain">€ 859.53</div>
-            <div class="price-pct" id="pricePct">85.95 % of par</div>
+            <div class="price-main" id="priceMain">€859.53</div>
+            <div class="price-pct" id="pricePct">85.95% of par</div>
         </div>
         <div class="price-tag tag-discount" id="priceBadge">DISCOUNT</div>
     </div>
@@ -118,17 +118,17 @@
         <div class="rbox coup">
             <div class="rl">PV of Coupons</div>
             <div class="rf" id="rfCoup">C × PVIFA(r, n)</div>
-            <div class="ra" id="raCoup">€ 351.18</div>
+            <div class="ra" id="raCoup">€351.18</div>
         </div>
         <div class="rbox par">
             <div class="rl">PV of Par Value</div>
             <div class="rf" id="rfPar">F × (1+r)^−n</div>
-            <div class="ra" id="raPar">€ 508.35</div>
+            <div class="ra" id="raPar">€508.35</div>
         </div>
         <div class="rbox tot">
             <div class="rl">Bond Price (P₀)</div>
             <div class="rf" id="rfTot">PV Coupons + PV Par</div>
-            <div class="ra" id="raTot">€ 859.53</div>
+            <div class="ra" id="raTot">€859.53</div>
         </div>
     </div>
 </div>
@@ -142,7 +142,7 @@
 
     function fmt(v,d) {
         d = d===undefined ? 2 : d;
-        return '€ ' + v.toLocaleString('de-DE',{minimumFractionDigits:d, maximumFractionDigits:d});
+        return '€' + v.toLocaleString('en-GB',{minimumFractionDigits:d, maximumFractionDigits:d});
     }
 
     function mkEl(tag,attrs) {
@@ -173,12 +173,12 @@
         var pctPar   = price / F * 100;
 
         // Update labels
-        document.getElementById('cDisp').textContent = cSl.value + ' %';
-        document.getElementById('rDisp').textContent = rSl.value + ' %';
+        document.getElementById('cDisp').textContent = cSl.value + '%';
+        document.getElementById('rDisp').textContent = rSl.value + '%';
         document.getElementById('nDisp').textContent = n + ' yrs';
 
         document.getElementById('priceMain').textContent = fmt(price);
-        document.getElementById('pricePct').textContent  = pctPar.toFixed(2) + ' % of par';
+        document.getElementById('pricePct').textContent  = pctPar.toFixed(2) + '% of par';
 
         var badge = document.getElementById('priceBadge');
         var diff  = (c - r) * 100;
@@ -194,7 +194,7 @@
         }
 
         document.getElementById('rfCoup').textContent = C.toFixed(0) + ' × PVIFA(' + rSl.value + '%, ' + n + ')';
-        document.getElementById('rfPar').textContent  = '1000 × (1+' + rSl.value + '%)^−' + n;
+        document.getElementById('rfPar').textContent  = '1,000 × (1+' + rSl.value + '%)^−' + n;
         document.getElementById('raCoup').textContent = fmt(pvCoup);
         document.getElementById('raPar').textContent  = fmt(pvPar);
         document.getElementById('rfTot').textContent  = fmt(pvCoup,0) + ' + ' + fmt(pvPar,0);
@@ -287,18 +287,18 @@
         // "Coupon stream" bracket at top
         var x1 = ML + step, xn1 = ML + (n-1)*step;
         svg.appendChild(mkTxt((x1+xn1)/2, 12,
-            'Annual Coupon  C = € '+Math.round(C)+'  (each period t = 1 … '+n+')',
+            'Annual Coupon  C = €'+Math.round(C)+'  (each period t = 1 … '+n+')',
             {fill:'#1565c0','font-size':'10','font-weight':'600'}));
 
         // "Par" label
         svg.appendChild(mkTxt(xN + barW/2 + 28, axY - COUP_H - PAR_H/2,
-            'Par € 1,000', {fill:'#c43d00','font-size':'9','text-anchor':'start'}));
+            'Par €1,000', {fill:'#c43d00','font-size':'9','text-anchor':'start'}));
 
         // Par annotation: if price ≠ F, show gap
         if(Math.abs(price - F) > 5) {
             var gapLabel = price > F
-                ? '▲ PREMIUM: +€' + (price-F).toFixed(0)
-                : '▼ DISCOUNT: −€' + (F-price).toFixed(0);
+                ? '▲ PREMIUM: +' + fmt(price-F,0)
+                : '▼ DISCOUNT: −' + fmt(F-price,0);
             svg.appendChild(mkTxt(W/2, axY+priceH+38,
                 gapLabel,
                 {fill: price>F ? '#2e7d32' : '#c62828', 'font-size':'10','font-weight':'700'}));

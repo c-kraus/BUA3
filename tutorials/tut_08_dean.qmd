@@ -75,7 +75,7 @@ $$i^* = r_{K3} = 9\%$$
 - Capital budget: $400 + 300 + 200 = 900$, i.e. **€900 thousand**.
 - Financing: F1 €300 thousand and F2 €600 thousand (both fully used); F3 and F4 not used.
 
-Check with the decision rule: K1 and K2 have IRRs above 9%, K4 below; F1 and F2 cost less than 9%, F3 and F4 more.
+Check with the decision rule: K1 and K2 have IRRs above 9% and are accepted, K4 lies below; K3, at exactly 9%, is the marginal project, carried out in part (here one half). F1 and F2 cost less than 9% and are used fully, F3 and F4 cost more and stay unused.
 
 One-period surplus (spread × volume): $300 \cdot 0.11 + 100 \cdot 0.08 + 300 \cdot 0.05 + 200 \cdot 0.02 = 33 + 8 + 15 + 4 = 60$, i.e. **€60 thousand**.
 :::
@@ -125,7 +125,7 @@ The spread turns negative at **€1,100 thousand**. Here the investment staircas
 
 $$i^* = k_{F2} = 7\%$$
 
-Programme: K1, K2 and K3 in full; K4 still rejected (6% < 7%). Budget: **€1,100 thousand**, financed by F1 €300 thousand and €800 thousand of the €1,000 thousand F2 line.
+Programme: K1, K2 and K3 in full; K4 still rejected (6% < 7%). Budget: **€1,100 thousand**, financed by F1 €300 thousand and €800 thousand of the €1,000 thousand F2 line. F2 costs exactly $i^*$: it is the marginal source, used in part.
 
 The cut-off rate falls from 9% to 7% because more cheap money is available: the internal "price" of capital is endogenous — it reflects the firm's own financing conditions, not a market rate given from outside.
 :::

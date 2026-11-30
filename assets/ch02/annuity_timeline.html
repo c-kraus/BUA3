@@ -97,11 +97,11 @@
 
     <div class="controls">
         <div class="ctrl">
-            <label>Payment (C) <span class="val" id="cDisp">€ 1,000</span></label>
+            <label>Payment (C) <span class="val" id="cDisp">€1,000.00</span></label>
             <input type="range" id="cSl" min="200" max="5000" step="200" value="1000">
         </div>
         <div class="ctrl">
-            <label>Interest Rate (i) <span class="val" id="iDisp">6 %</span></label>
+            <label>Interest Rate (i) <span class="val" id="iDisp">6%</span></label>
             <input type="range" id="iSl" min="1" max="15" step="1" value="6">
         </div>
         <div class="ctrl">
@@ -123,17 +123,17 @@
         <div class="rbox ord">
             <div class="rl">Ordinary Annuity PV</div>
             <div class="rf" id="pvOrdFml">PV = C × PVIFA</div>
-            <div class="ra" id="pvOrdAmt">€ 4,212.36</div>
+            <div class="ra" id="pvOrdAmt">€4,212.36</div>
         </div>
         <div class="rbox due">
             <div class="rl">Annuity Due PV</div>
             <div class="rf" id="pvDueFml">PV = PV_ord × (1+i)</div>
-            <div class="ra" id="pvDueAmt">€ 4,465.11</div>
+            <div class="ra" id="pvDueAmt">€4,465.11</div>
         </div>
         <div class="rbox dif">
             <div class="rl">Difference</div>
             <div class="rf" id="difFml">PV_due – PV_ord</div>
-            <div class="ra" id="difAmt">€ 252.74</div>
+            <div class="ra" id="difAmt">€252.74</div>
         </div>
     </div>
 </div>
@@ -146,7 +146,7 @@
     var svg = document.getElementById('tl');
 
     function fmt(v) {
-        return '€ ' + v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return '€' + v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function mkEl(tag, attrs) {
@@ -176,13 +176,13 @@
 
         // Update displays
         document.getElementById('cDisp').textContent   = fmt(C);
-        document.getElementById('iDisp').textContent   = iSl.value + ' %';
+        document.getElementById('iDisp').textContent   = iSl.value + '%';
         document.getElementById('nDisp').textContent   = n;
         document.getElementById('pvOrdAmt').textContent = fmt(pvOrd);
         document.getElementById('pvDueAmt').textContent = fmt(pvDue);
         document.getElementById('difAmt').textContent  = fmt(dif);
         document.getElementById('pvOrdFml').textContent =
-            'PV = ' + C.toLocaleString('de-DE') + ' × ' + pvifa.toFixed(4);
+            'PV = ' + C.toLocaleString('en-GB') + ' × ' + pvifa.toFixed(4);
         document.getElementById('pvDueFml').textContent =
             'PV_ord × (1 + ' + iSl.value + '%) = × ' + (1 + i).toFixed(2);
         document.getElementById('difFml').textContent =

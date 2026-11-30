@@ -14,7 +14,7 @@ It was a grey Monday morning in March 2024 when Clara Voss sat down for the firs
 
 **Vogt Antriebstechnik GmbH** in Würzburg had been founded by her father in 1986. The company manufactured flexible disc couplings and torque limiters for industrial drive systems — wind turbines, machine tools, automotive test rigs. One hundred and twenty employees, roughly €18 million in annual revenue, profitable for almost four decades. Her father had run it on intuition and handshake relationships and on a single investment rule: *"A machine has to pay for itself within three years."* Klaus had continued in the same style. A formal capital budgeting process had never existed at Vogt.
 
-On her second day, a phone call changed everything. Solaris Drive Systems GmbH, a Munich-based supplier to battery assembly lines for three German EV manufacturers, wanted to place a five-year framework contract for 18,000 coupling units per year — roughly €4.2 million in annual revenue. The condition: written confirmation of sufficient production capacity by the end of April. The supervisory board meeting at which the investment programme had to be approved was in five weeks.
+On her second day, a phone call changed everything. Before he fell ill, Klaus had held early talks with Solaris Drive Systems GmbH, a Munich-based supplier to battery assembly lines for three German EV manufacturers. Now Solaris wanted to place a five-year framework contract for 18,000 coupling units per year — roughly €4.2 million in annual revenue. The condition: written confirmation of sufficient production capacity by the end of April. The supervisory board meeting at which the investment programme had to be approved was in five weeks.
 
 In the centre drawer of Klaus's desk she found a dog-eared folder. On the cover, in Klaus's angular handwriting: *"Proposals and Preliminary Studies — please review, KV."* Inside: four investment dossiers in various stages of completion. The numbers were there. The calculations were not.
 
@@ -24,14 +24,14 @@ In the centre drawer of Klaus's desk she found a dog-eared folder. On the cover,
 
 Vogt had always processed coupling housings manually and outsourced a substantial share of its welding work to contract manufacturers. In autumn 2023, Klaus had met with a Kuka Robotics sales representative and obtained a quote for an automated welding cell. The system would eliminate all outsourced welding and reduce annual labour costs in the assembly area. The production manager had estimated that the system "would pay for itself in under four years."
 
-The Kuka KR-280 welding cell — including delivery, installation, and commissioning — was quoted at **€300,000**, with a scheduled delivery of 1 January 2025. The useful life was estimated at **five years**. In Year 1, reduced output due to staff training and process adaptation would limit net cash inflows; from Year 2 the cell would operate at full capacity. At the end of its useful life, the cell could be sold for a residual value of **€25,000**. Vogt GmbH applied a cost of capital of **10% p.a.**
+The Kuka KR-280 welding cell — including delivery, installation, and commissioning — was quoted at **€300,000**, with a scheduled delivery of 1 January 2025. The useful life was estimated at **five years**. In Year 1, reduced output due to staff training and process adaptation would limit the operating cash inflow to €70,000; from Year 2 the cell would operate at full capacity and bring in €80,000 a year. The Year 1 net cash inflow was nevertheless forecast at €85,000, because it also included **€15,000** from the one-off sale of the manual welding stations that the cell would displace. At the end of its useful life, the cell could be sold for a residual value of **€25,000**. Vogt GmbH applied a cost of capital of **10% p.a.**
 
 **Exhibit 1: Welding Cell KR-280 — Cash Flow Summary**
 
 | Parameter | Value |
 |:----------|------:|
 | Initial investment (t = 0) | €300,000 |
-| Net cash inflow — Year 1 (ramp-up) | €85,000 |
+| Net cash inflow — Year 1 (ramp-up, incl. €15,000 one-off sale proceeds) | €85,000 |
 | Net cash inflow — Years 2–5 | €80,000 p.a. |
 | Residual value (end of Year 5) | €25,000 |
 | Cost of capital | 10% p.a. |
@@ -108,7 +108,7 @@ d) State in **two sentences** the critical condition under which the Annuity Met
 
 At the very bottom of the folder was a sheet stamped *"On hold — not worthwhile."* In the summer of 2023, Klaus had reviewed a proposal for a plasma cutting system that would allow Vogt to cut steel plates for coupling flanges in-house rather than outsourcing. His note read: *"NPV negative at 25% — do not pursue."*
 
-Clara looked back at the calculation. The 25% discount rate was correct — the Vogt family had access to alternative investments yielding returns at that level. But one line in Klaus's analysis was missing: the tax dimension. Vogt GmbH applied a combined effective tax rate of **s = 40%**, comprising corporate income tax, solidarity surcharge, trade tax, and the proportionate income tax burden at shareholder level. Depreciation was tax-deductible, and the returns on the family's alternative investments were taxed at the same rate. The **Kruschwitz Standard Tax Model** required two adjustments: one to the cash flows, and one to the discount rate.
+Clara looked back at the calculation. The 25% was not the company's cost of capital. Dossiers 1 to 3 belonged to the regular investment budget and carried the usual 10%. The plasma cutter lay outside that budget: to pay for it, the family would have had to withdraw €500,000 from a private participation that returned 25% a year before taxes and put the money into the company. For this dossier, and for this one only, that alternative return was therefore the required return, and Klaus had been right to use it. But one line in his analysis was missing: the tax dimension. Vogt GmbH applied a combined effective tax rate of **s = 40%**, comprising corporate income tax, solidarity surcharge, trade tax, and the proportionate income tax burden at shareholder level. Depreciation was tax-deductible, and the returns on the family's alternative investments were taxed at the same rate. The **Kruschwitz Standard Tax Model** required two adjustments: one to the cash flows, and one to the discount rate.
 
 Perhaps Klaus had filed away the wrong answer.
 
@@ -121,7 +121,7 @@ Perhaps Klaus had filed away the wrong answer.
 | Useful life | 10 years |
 | Residual value | €0 |
 | Annual depreciation (straight-line, full useful life) | €50,000 p.a. |
-| Pre-tax discount rate | 25% p.a. |
+| Pre-tax discount rate (required return for this dossier only) | 25% p.a. |
 | Effective tax rate | 40% |
 
 ## Task 4 — Investment Appraisal with Taxes (Standard Tax Model)
@@ -184,9 +184,9 @@ Vogt's house bank sent her a benchmarking study of automation projects at mid-si
 
 *Extension task — requires Chapter 10.*
 
-a) Apply the benchmark to the welding cell: raise the initial investment by 10% and lower every operating cash inflow (Years 1–5) by 10%; leave the residual value unchanged. Calculate the **debiased NPV**.
+a) Apply the benchmark to the welding cell: raise the initial investment by 10% and lower every annual net cash inflow (Years 1–5, the Year 1 figure including the sale proceeds) by 10%; leave the residual value unchanged. Calculate the **debiased NPV**.
 
-b) Assume the investment budget holds. By what percentage could the operating cash inflows fall short of the forecast before the NPV becomes zero? Compare your result with the benchmark.
+b) Assume the investment budget holds. By what percentage could the annual net cash inflows fall short of the forecast before the NPV becomes zero? Compare your result with the benchmark.
 
 c) Use the transparency questions from Chapter 10 (who prepared and who signs the forecast, documented assumptions, reference class, post-investment audit) to assess the four dossiers. Name **two** concrete changes Clara should make to Vogt's appraisal process.
 

@@ -43,7 +43,7 @@ The first remedy is to replace the single guess with a list of possible outcomes
 
 $$0.5 \cdot 100{,}000 + 0.5 \cdot 40{,}000 = 70{,}000$$
 
-Two features of this number deserve attention. First, €70,000 will *never* actually be paid: the customer pays either €100,000 or €40,000. The expected value is what you would earn *on average* if you could repeat the bet many times. Second, the expected value is not the same as the **most likely value**. With probabilities of 60% for €100,000 and 40% for €40,000, the most likely payment is €100,000, but the expected value is only €76,000. When the bad outcomes lie further from the most likely value than the good ones, as they usually do in investment projects, the expected value lies below the most likely value. A planner who uses the most likely value as the base case then overstates what the project earns on average.
+Two features of this number deserve attention. First, €70,000 will *never* actually be paid: the customer pays either €100,000 or €40,000. The expected value is what you would earn *on average* if you could repeat the bet many times. Second, the expected value is not the same as the **most likely value**. With probabilities of 60% for €100,000 and 40% for €40,000, the most likely payment is €100,000, but the expected value is only €76,000. What decides the direction of the gap is distance and probability together. When the probability-weighted shortfalls below the most likely value exceed the probability-weighted gains above it, as is usual in investment projects, the expected value lies below the most likely value. A planner who uses the most likely value as the base case then overstates what the project earns on average.
 
 ::: {.drag-exercise}
 The *expected value* weights every possible outcome with its *probability*, whereas the *most likely value* is simply the single outcome with the highest probability.
@@ -182,7 +182,7 @@ A 10% price cut, for example, lowers the price from €235 to €211.50, which r
 
 (The discount rate row is a *relative* change of 10%, from 10% to 11%.) The ranking surprises most people, including Werner. The board spent its whole discussion on volume, yet volume ranks only third. A 10% fall in price would turn a comfortable NPV into a loss of more than €1 million; a 10% fall in volume would merely shrink it. The reason is the size of the line item each input acts on. A price change hits the whole revenue of €4,230,000 a year; a volume change only hits the contribution margin of €990,000, because every coupling not sold also saves its variable cost. Revenue is more than four times the contribution margin, so a 10% price change has more than four times the effect. The same logic puts variable cost (€3,240,000 a year) in second place. As a rule of thumb, *a 10% change in an input moves the NPV by 10% of the present value of the line item it drives.* In a business with thin margins, prices and unit costs are the dangerous inputs.
 
-The inputs at the top of the tornado table are the project's **critical variables**: those where a small forecasting error has a large effect on the NPV. They deserve the most research before the decision and the closest monitoring after it. For Vogt, the price and material-cost clauses of the Solaris contract matter more than any volume forecast, which is worth knowing before the negotiation starts.
+The inputs at the top of the tornado table are the project's **critical variables**: those where a small forecasting error has a large effect on the NPV. They deserve the most research before the decision and the closest monitoring after it. For Vogt, this means that, per percentage point of change, the price and material-cost clauses of the Solaris contract matter more than the volume forecast, which is worth knowing before the negotiation starts. Which risk is actually the largest also depends on how far each input can plausibly move.
 
 Sensitivity analysis has two blind spots. It changes inputs *one at a time*, although in reality they often move together: an electric-car slump lowers volume *and* strengthens the customer's hand in price talks. And it moves every input by the same 10%, although a price fixed in the contract may be fairly safe while volume could easily fall by 30%. The tornado table shows how *sensitive* the NPV is, not how *likely* each change is.
 
@@ -244,7 +244,7 @@ The same procedure gives the break-even values for every other input. For price 
 
 The last row is an old friend: the break-even discount rate is the internal rate of return from Chapter 5, the rate at which the NPV is exactly zero. Read the table as a set of tripwires. The project survives a 32% overrun in fixed costs and a 36% overrun in the investment budget, but a price cut of €8.02 per unit, or a rise in variable cost of the same €8.02, wipes out its entire value. The break-even table and the tornado table tell the same story from two sides: the inputs with the smallest margin of safety are the critical variables.
 
-Break-even analysis is popular in boardrooms because it needs no probabilities: instead of "How likely is a volume of 15,000?", it asks the sales manager "Do you believe Solaris will take at least 15,376 units?", which he can answer. Its limit is that of sensitivity analysis: it moves one input at a time. In the worst case, volume, price and variable cost are all beyond their break-even values at once.
+Break-even analysis is popular in boardrooms because it needs no probabilities: instead of "How likely is a volume of 15,000?", it asks the sales manager "Do you believe Solaris will take at least 15,376 units?", which he can answer. Its limit is that of sensitivity analysis: it moves one input at a time. The worst case shows what this hides. Its price of €230 stays above the break-even price of €226.98, and its variable cost of €185 stays below the break-even value of €188.02. Each of these two changes alone would leave an NPV of +€205,854, yet together they turn it negative (−€135,317, even at the full 18,000 units). The third change, a volume of 12,000 units, is far beyond its own break-even value.
 
 ### The Risk-Adjusted Discount Rate
 
@@ -256,7 +256,7 @@ Here $i$ is the firm's standard discount rate for projects of average risk and $
 
 $$E(C_0) = -1{,}500{,}000 + 441{,}000 \cdot PVIFA(13\%,\,5) = -1{,}500{,}000 + 441{,}000 \cdot 3.517231 = 51{,}099$$
 
-At 13%, the expected NPV shrinks from €171,737 to €51,099. The project still passes, but only just.
+At 13%, the expected NPV shrinks from €171,737 to €51,099. The project still passes, but only just. Clara will put both figures in front of the board, so that the effect of the risk premium is visible instead of being buried in a single number.
 
 The risk-adjusted rate owes its popularity to its simplicity, but it has three weaknesses. First, in this course the size of the premium is a management judgement; deriving it from capital-market data (with the Capital Asset Pricing Model) is master-level material, and a premium picked by feel can make any project look good or bad. Second, a constant premium compounds, so it penalises distant cash flows much more than near ones: compared with discounting at 10%, a 13% rate cuts the present value of the year-1 cash flow by 2.7%, but that of the year-5 cash flow by 12.6% ($1 - (1.10/1.13)^5 \approx 0.126$). That is appropriate only if risk really grows with time. Third, the premium belongs on *expected* cash flows. Applied to the optimistic base case, it understates the risk; applied to cash flows that a cautious planner has already cut to a worst case, it counts the same risk twice and rejects good projects.
 
@@ -280,7 +280,7 @@ Each tool answers one question well and stays silent on the others, which is why
 | Break-even analysis | Intuitive margin of safety; needs no probabilities | One input at a time; says nothing about likelihood |
 | Risk-adjusted discount rate | Builds risk into the familiar NPV rule with a single number | Premium is a judgement; compounds over time; easily double-counts risk |
 
-A sensible sequence for a real decision is the one Clara followed: start with the base case, find the critical variables with sensitivity and break-even analysis, build consistent scenarios around them, estimate probabilities where you honestly can, and discount expected cash flows at a rate that fits the project's risk class.
+A sensible sequence for a real decision is the one Clara followed: start with the base case, find the critical variables with sensitivity and break-even analysis, build consistent scenarios around them, estimate probabilities where you honestly can, and discount expected cash flows both at the company rate and at the rate that fits the project's risk class, so that the effect of the risk premium stays visible.
 
 ## Practice: The Solaris Decision
 
@@ -300,7 +300,7 @@ Use the three volume states from the Method section (strong 50%: 18,000 units; m
 1. Calculate the NPV of each state and the expected NPV with the guarantee. Compare it with the expected NPV without the guarantee (€171,737).
 2. How does the guarantee change the worst outcome and the spread of the outcomes?
 3. What is the largest price cut per unit Vogt could accept in exchange for the guarantee without lowering the expected NPV?
-4. Should Clara accept the offer?
+4. Should Clara accept the offer? Check whether your answer also holds at the high-risk rate of 13% ($PVIFA(13\%,\,5) = 3.517231$).
 
 ::: {.solution}
 **Solution:**
@@ -324,7 +324,15 @@ $$(55 - \Delta P) \cdot 16{,}800 - 450{,}000 = 441{,}000 \quad \Longrightarrow \
 
 A price cut of up to about **€1.96 per unit** leaves the expected NPV intact. Solaris asks for €2.00, very slightly more.
 
-**4. Recommendation.** Accept, ideally after negotiating the price cut down to €1.96 or less. In expected-value terms the deal is almost neutral (−€2,274), but it improves the worst outcome by more than half a million euros and roughly halves the spread. For a family firm with €18 million of revenue and one large new customer, that insurance is cheap. The sensitivity analysis explains why Clara must still negotiate hard on price: every euro of price concession on 18,000 units costs $18{,}000 \cdot 3.790787 = 68{,}234$ of NPV in the strong state. The guarantee may also justify moving the project from the high-risk class (13%) to the normal class (10%).
+**4. Recommendation.** Accept, ideally after negotiating the price cut down to €1.96 or less. The board should see the expected NPV at both rates:
+
+| Expected NPV (€) | Company rate (10%) | High-risk class (13%) |
+|---|---:|---:|
+| Without guarantee | 171,737 | 51,099 |
+| With guarantee | 169,462 | 48,989 |
+| Difference | −2,274 | −2,110 |
+
+(The first difference is calculated from the unrounded values.) At 13%, for example, $E(C_0) = -1{,}500{,}000 + 440{,}400 \cdot 3.517231 = 48{,}989$. In expected-value terms the deal is almost neutral at either rate, and the break-even concession of €1.96 is the same, because it equates the expected cash flows. At 10%, the guarantee improves the worst outcome by more than half a million euros and roughly halves the spread. For a family firm with €18 million of revenue and one large new customer, that insurance is cheap. The sensitivity analysis explains why Clara must still negotiate hard on price: at 10%, every euro of price concession on 18,000 units costs $18{,}000 \cdot 3.790787 = 68{,}234$ of NPV in the strong state. Whether the guarantee justifies moving the project from the high-risk class (13%) to the normal class (10%) is a judgement the board has to take openly; the recommendation to accept does not depend on it.
 :::
 :::
 
@@ -333,7 +341,7 @@ A price cut of up to about **€1.96 per unit** leaves the expected NPV intact. 
 ::: {.case-study}
 #### Case: Vogt Antriebstechnik — Solar Roof vs. Solaris Line
 
-Alongside the Solaris line, Vogt's facility manager proposes a photovoltaic system on the factory roof. It costs **€400,000**, runs for **20 years** with no residual value, and produces **400,000 kWh** of electricity a year that Vogt would otherwise buy from the grid at **€0.14 per kWh**. Maintenance and insurance cost **€11,000 a year**. Vogt's controller has always discounted every project at the company-wide 10%. Clara proposes the three risk classes from the Method section: 7% for low-risk cost savings with proven technology, 10% for normal business, 13% for new customers and new markets.
+Alongside the Solaris line, Vogt's facility manager proposes a photovoltaic system on the factory roof. It costs **€400,000**, runs for **20 years** with no residual value, and produces **400,000 kWh** of electricity a year that Vogt would otherwise buy from the grid at **€0.14 per kWh**. Maintenance and insurance cost **€11,000 a year**. As a rule, Vogt's controller discounts ordinary projects at the company-wide cost of capital of 10%, however risky they are. Clara proposes the three risk classes from the Method section: 7% for low-risk cost savings with proven technology, 10% for normal business, 13% for new customers and new markets.
 
 **Tasks:**
 
@@ -380,7 +388,7 @@ Instead of €233, Solaris asks for a price of €231 (a cut of €4 per unit) i
 
 ## Conclusion: Knowing the Odds, Knowing Your Limits
 
-Clara's second board presentation had no bold green number on its last slide. It had a range from −€1.2 million to +€1.0 million, an expected NPV of €171,737, a tornado table with price at the top, and a recommendation: accept the Solaris contract, but only with the volume guarantee and a hard line in the price negotiation. Werner read it for a long time again. This time he had no question.
+Clara's second board presentation had no bold green number on its last slide. It had a range from −€1.2 million to +€1.0 million, an expected NPV shown openly at both rates (€171,737 at the company rate of 10% and €51,099 at the high-risk rate of 13%; €169,462 and €48,989 with the volume guarantee), a tornado table with price at the top, and a recommendation: accept the Solaris contract, but only with the volume guarantee and a hard line in the price negotiation. Werner read it for a long time again. This time he had no question.
 
 The tools of this chapter do not reduce risk; they make it visible. Risk itself is reduced by contracts (Clara's guarantee), by flexibility (a line that can also build couplings for other customers), and by not betting the firm on a single customer. A project that looks safe because every cell of the spreadsheet holds one confident number is not safe. It is simply unexamined.
 

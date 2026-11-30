@@ -74,10 +74,13 @@ The Dean model rests on simplifying assumptions that will matter later. It is a 
 The cut-off rate condenses the result into one decision rule:
 
 $$
-\text{accept project } j \text{ if } r_j > i^*, \qquad \text{use financing source } f \text{ if } k_f < i^*
+\begin{aligned}
+&\text{accept project } j \text{ if } r_j > i^*, \qquad \text{use financing source } f \text{ if } k_f < i^* \\
+&r_j = i^* \text{ or } k_f = i^*\text{: marginal project or source, used in part}
+\end{aligned}
 $$ {#eq-dean-rule}
 
-Here $r_j$ is the IRR of project $j$, $k_f$ the cost of financing source $f$, and $i^*$ the endogenous cut-off rate at the intersection of the two staircases.
+Here $r_j$ is the IRR of project $j$, $k_f$ the cost of financing source $f$, and $i^*$ the endogenous cut-off rate at the intersection of the two staircases. Projects with $r_j < i^*$ are rejected, and sources with $k_f > i^*$ stay unused. The marginal element is the project or source whose rate equals $i^*$, the flat step at whose height the two staircases cross. It is used only as far as the intersection.
 
 **Worked example.** Lindner Fördertechnik GmbH, a builder of conveyor systems, collects five independent, divisible project proposals for 2027 and four financing offers:
 
@@ -110,7 +113,7 @@ To find the intersection, merge the breakpoints of both staircases into one tabl
 
 The spread turns negative at €6.5 million. Lindner's optimal programme is P1, P2 and P3, the capital budget is €6.5 million, financed by all €2.5 million of retained earnings and €4.0 million of the €4.5 million bank line. The warehouse extension P4 is rejected: its 8% cannot cover the 9% the next euro of bank money costs.
 
-Where exactly is the cut-off rate? At €6.5 million, the investment staircase drops vertically from 11% (P3) to 8% (P4), while the financing staircase still runs flat at 9% (F2). The curves cross on the *vertical* step of the investment staircase, at the height of the financing staircase: $i^* = 9\%$. With @eq-dean-rule: P1, P2 and P3 lie above 9% and are accepted, P4 and P5 below; F1 is used fully, F2 is the marginal source, F3 and F4 are not needed.
+Where exactly is the cut-off rate? At €6.5 million, the investment staircase drops vertically from 11% (P3) to 8% (P4), while the financing staircase still runs flat at 9% (F2). The curves cross on the *vertical* step of the investment staircase, at the height of the financing staircase: $i^* = 9\%$. With @eq-dean-rule: P1, P2 and P3 lie above 9% and are accepted, P4 and P5 lie below; F1 costs less than 9% and is used fully; F2 costs exactly 9% and is the marginal source, used in part (€4.0 million of €4.5 million); F3 and F4 cost more and are not needed.
 
 In a one-period view, the programme earns $2.0 \cdot 0.18 + 3.0 \cdot 0.14 + 1.5 \cdot 0.11 = 0.945$ (€945,000) and costs $2.5 \cdot 0.06 + 4.0 \cdot 0.09 = 0.51$ (€510,000) in interest — a surplus of €435,000. Adding P4 would bring €200,000 of extra return but €285,000 of extra interest (€0.5 million at 9%, €2.0 million at 12%), cutting the surplus by €85,000. The intersection really is the optimum.
 
@@ -121,7 +124,7 @@ The curves can also cross the other way round: on a vertical step of the *financ
 The interest rate at which the investment and financing staircases intersect (dt. *endogener Kalkulationszinsfuß*). It equals the cost of the marginal financing source when the curves meet on a vertical step of the investment staircase, and the IRR of the marginal project when they meet on a vertical step of the financing staircase. "Endogenous" means that the firm's own projects and financing options produce the rate instead of the capital market. Discounted at this rate, every project in the optimal programme has a non-negative NPV (zero for a marginal project whose IRR equals the cut-off rate) and every rejected project a negative one.
 :::
 
-The flip-card's last sentence contains both the strength and the catch of the model. Once you know $i^*$, you can return to the NPV rule: discount every project at $i^*$ and accept those with a positive NPV. But you only know $i^*$ after you have found the optimal programme. Under capital constraints, the "right" discount rate is the result of the planning, not its starting point.
+The flip-card's last sentence contains both the strength and the catch of the model. Once you know $i^*$, you can return to the NPV rule: discount every project at $i^*$, accept those with a positive NPV and reject those with a negative one; a marginal project, with an NPV of exactly zero, is taken in part, as far as the intersection reaches. But you only know $i^*$ after you have found the optimal programme. Under capital constraints, the "right" discount rate is the result of the planning, not its starting point.
 
 <!-- Widget idea: Dean staircase builder — sliders for project IRRs/outlays and financing costs/amounts; draws both staircases, marks the intersection, shows the cut-off rate and which of the two intersection cases applies. -->
 
@@ -251,7 +254,7 @@ A year later, managing director Petra Lindner presents a new set of independent 
 | 3.0–4.0 | P3 | 10% | F3 | 11% | −1 pp |
 | 4.0–5.0 | P4 | 7% | F4 | 14% | −7 pp |
 
-**2. Divisible projects.** The spread turns negative at €3.0 million, in the middle of P3. There the financing staircase jumps vertically from 8% (F2 exhausted) to 11% (F3), while the investment staircase runs flat at 10%. The curves cross on a vertical step of the *financing* staircase, so the cut-off rate is the IRR of the marginal project: $i^* = 10\%$. The optimal programme is P1 and P2 in full plus half of P3 (€1.0 million of €2.0 million); the capital budget of €3.0 million is financed by F1 (€1.5 million) and F2 (€1.5 million). With @eq-dean-rule: P1 and P2 lie above 10%, P4 below; F1 and F2 cost less than 10%, F3 and F4 more.
+**2. Divisible projects.** The spread turns negative at €3.0 million, in the middle of P3. There the financing staircase jumps vertically from 8% (F2 exhausted) to 11% (F3), while the investment staircase runs flat at 10%. The curves cross on a vertical step of the *financing* staircase, so the cut-off rate is the IRR of the marginal project: $i^* = 10\%$. The optimal programme is P1 and P2 in full plus half of P3 (€1.0 million of €2.0 million); the capital budget of €3.0 million is financed by F1 (€1.5 million) and F2 (€1.5 million). With @eq-dean-rule: P1 and P2 lie above 10% and are accepted, P4 lies below; P3, at exactly 10%, is the marginal project, carried out in part (here one half). F1 and F2 cost less than 10% and are used fully, F3 and F4 cost more and stay unused.
 
 **3. Indivisible P3.** Compare the one-period surplus (project returns minus interest):
 
